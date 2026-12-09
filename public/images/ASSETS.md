@@ -1,3 +1,5 @@
 # Image assets
 
-No reference images were attached to the workspace at build time. Add the official company logo as `company-logo.png` and the advertisement poster as `company-poster.jpg` here, retaining their original formats/proportions. The website safely falls back to the company name until the logo file is present.
+- The navbar, footer, About section, contact popup and favicon use the official logo at `smart.jpeg`.
+- Place the company advertisement poster here as `company-poster.jpg` if it is needed on the website.
+- Gallery and product photographs are illustrative stock images, not completed company projects.
