@@ -53,7 +53,7 @@ function FooterLink({ to, children }) {
 
 function FooterColumn({ title, children }) {
     return <div>
-        <h2 className="mb-4 font-display text-base font-extrabold text-white sm:mb-5 sm:text-lg">{title}</h2>
+        <h2 className="mb-4 font-display text-base font-extrabold text-white  underline leading-3  sm:mb-5 sm:text-lg">{title}</h2>
         <div className="flex flex-col items-start gap-3">{children}</div>
     </div>;
 }

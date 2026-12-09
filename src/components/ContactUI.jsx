@@ -70,8 +70,10 @@ export function WelcomeContactPopup({ onClose }) {
                 <button type="button" aria-label="Close contact popup" onClick={onClose} className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border border-navy/15 bg-white text-navy transition hover:bg-navy hover:text-white">
                     <X size={20} />
                 </button>
+
                 <span className="absolute left-5 top-5 grid h-9 w-9 place-items-center rounded-full text-yellow-400"><Sun size={24} /></span>
                 <BrandMark />
+                
                 <span className=" block text-xs font-extrabold uppercase tracking-[.18em] text-solar">Let’s talk solar</span>
                 <h2 id="welcome-title" className="mx-auto mt-1 max-w-sm font-display text-[1.6rem] md:text-3xl font-extrabold  tracking-tight text-navy">Power your next step with a conversation.</h2>
                 <p className="mx-auto mt-2 max-w-sm text-sm  text-navy/50">Connect with Smart Engineer Solar Wala for solar consultancy, installation and service.</p>

@@ -21,13 +21,13 @@ export function FAQSection({ items }) {
         <p className="mt-4 text-sm leading-7 text-navy/70">A few helpful answers to common questions. For guidance specific to your property, contact our team.</p>
         <Link to="/contact" className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-navy transition hover:gap-3 hover:text-solar">Ask us a question <ArrowRight size={17} className="text-solar" /></Link>
       </div>
-      <div className="space-y-3">
-        {items.map(({ question, answer }) => <details key={question} className="group rounded-xl border border-navy/10 bg-white p-4 open:border-solar/40 sm:p-5">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-sm font-bold text-navy marker:hidden sm:text-base">
+      <div className="space-y-3 ">
+        {items.map(({ question, answer }) => <details key={question} className="group border shadow-md  rounded-xl  border-navy/10 bg-white p-4 open:border-solar/40 sm:p-5">
+          <summary className="flex  cursor-pointer list-none items-center justify-between gap-4 font-display text-sm font-bold text-navy marker:hidden sm:text-base">
             {question}
-            <ChevronDown size={18} className="shrink-0 text-solar transition group-open:rotate-180" />
+            <ChevronDown size={20} className="shrink-0 text-blue-950 transition group-open:rotate-180" />
           </summary>
-          <p className="mt-3 pr-7 text-xs leading-6 text-navy/70 sm:text-sm">{answer}</p>
+          <p className="mt-3 pr-7 text-xs border-l-2 border-blue-900 pl-3 bg-blue-100/40 rounded-lg py-1 leading-6 text-navy/70 sm:text-sm">{answer}</p>
         </details>)}
       </div>
     </div>
@@ -37,8 +37,9 @@ export function FAQSection({ items }) {
 export function PageHero({ eyebrow, title, text }) {
   return <section className="relative overflow-hidden bg-navy py-14 text-white sm:py-16 lg:py-20">
     <div className="relative z-10 mx-auto flex w-[min(1160px,calc(100%-36px))] items-center justify-between gap-5">
-      <div><span className="text-xs font-extrabold uppercase tracking-[.16em] text-solar">{eyebrow}</span><h1 className="mt-3 max-w-4xl font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">{title}</h1><p className="mt-4 max-w-2xl text-sm leading-7 text-white/75 sm:text-base">{text}</p></div>
-      <span className="hidden h-36 w-36 shrink-0 items-center justify-center rounded-full border border-solar/40 text-solar md:flex"><Sun size={75} strokeWidth={0.8} /></span>
+      <div><span className="text-xs font-extrabold uppercase tracking-[.16em] text-yellow-400">{eyebrow}</span>
+      <h1 className="mt-3 max-w-4xl font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">{title}</h1><p className="mt-4 max-w-2xl text-sm leading-7 text-white/75 sm:text-base">{text}</p></div>
+      <span className="hidden h-36 w-36 shrink-0 items-center justify-center rounded-full border border-solar/40 text-yellow-400 md:flex"><Sun size={75} strokeWidth={0.8} /></span>
     </div>
   </section>;
 }
@@ -59,9 +60,10 @@ export function BrandCard({ brand, index = 0 }) {
     <Link to={`/solar-brands/${brand.slug}`} aria-label={`View ${brand.name} details`} className="group relative block h-44 overflow-hidden bg-navy sm:h-48">
       <img src={images[index % images.length]} alt="Solar panels and rooftop installation" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
       <span className="absolute left-3 top-3 rounded bg-white px-2 py-1.5 text-[10px] font-bold text-navy">{brand.category}</span>
-      <span className="absolute bottom-3 right-3 grid h-8 w-8 place-items-center rounded-full bg-solar text-white transition group-hover:rotate-45"><ArrowUpRight size={18} /></span>
+      <span className="absolute bottom-3 right-3 grid h-8 w-8 place-items-center rounded-full bg-solar text-white transition group-hover:rotate-45">
+        <ArrowUpRight size={18} /></span>
     </Link>
-    <div className="p-5">
+    <div className="p-5 shadow-md border-b-2 shadow-zinc-500">
       <div className="flex items-center justify-between gap-2"><h3 className="font-display text-base font-extrabold tracking-wide text-navy">{brand.name}</h3><span className="grid h-6 w-6 place-items-center rounded-full bg-solar/10 text-solar"><Check size={14} /></span></div>
       <p className=" text-[14px] text-justify mt-1 text-navy/70">{brand.description}</p>
       <Link to={`/solar-brands/${brand.slug}`} className="inline-flex items-center gap-2 text-xs bg-amber-200 px-3 py-1.5 rounded-lg mt-3 font-extrabold text-navy transition hover:gap-3 hover:text-solar">View Details <ArrowRight size={16} className="text-solar" /></Link>

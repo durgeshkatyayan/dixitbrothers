@@ -17,7 +17,7 @@ const advantages = [
 
 const highlights = [
     { icon: Sun, title: "Clean Energy", detail: "100% renewable solar power for your home and business." },
-    { icon: ShieldCheck, title: "5-Year Warranty", detail: "Industry-leading protection on panels and installation." },
+    { icon: ShieldCheck, title: "15-Year Warranty", detail: "Industry-leading protection on panels and installation." },
     { icon: Zap, title: "Fast Install", detail: "From consultation to activation in as little as 4 weeks." },
     { icon: Leaf, title: "Zero Emissions", detail: "Reduce your carbon footprint by up to 8 tons per year." },
 ];
@@ -79,7 +79,7 @@ export default function HomePage() {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: "-40px" }}
                             transition={{ duration: 0.45, delay: i * 0.08, ease: "easeOut" }}
-                            className="group relative rounded-lg flex  items-center gap-3  -border-b-5 border-t-2 border-navy/10 px-2 py-4 last:border-0 sm:px-4 lg:border-b-0 lg:border-r shadow-sm shadow-slate-400 lg:px-5 lg:last:border-0"
+                            className="group relative rounded-lg flex   items-center gap-3  -border-b-5 border-t-2 border-blue/10 px-2 py-4 last:border-0 sm:px-4 lg:border-b-0 lg:border-r shadow-md shadow-slate-600 lg:px-5 lg:last:border-0"
                         >
                             {/* Hover accent line */}
                             <span className="absolute left-0 top-1/2 h-0 w-[2px] -translate-y-1/2 bg-solar transition-all duration-300 group-hover:h-10" />
@@ -111,18 +111,20 @@ export default function HomePage() {
             <section className="py-16 sm:py-20 lg:py-24">
                 <div className="mx-auto grid w-[min(1160px,calc(100%-36px))] items-center gap-10 lg:grid-cols-[.94fr_1.06fr] lg:gap-20">
                     <div className="relative min-h-[330px] pb-7 pr-6 sm:min-h-[430px] sm:pr-9">
-                        <img src={photos.rooftop} alt="Rooftop solar installation" loading="lazy" className="h-[320px] w-full rounded-xl object-cover sm:h-[410px] sm:rounded-tr-[4.5rem]" /><div className="absolute bottom-2 right-0 flex items-center gap-3 rounded-xl bg-white p-3.5 font-display text-xs font-extrabold leading-5 text-navy shadow-xl sm:p-4">
+                        <img src={photos.rooftop} alt="Rooftop solar installation" loading="lazy" className="h-[320px] w-full rounded-xl object-cover sm:h-[410px] sm:rounded-tr-[4.5rem]" />
+                        <div className="absolute bottom-2 shadow-blue-200 right-0 flex items-center gap-3 rounded-xl bg-white p-3.5 font-display text-xs font-extrabold leading-5 text-navy shadow-xl sm:p-4">
                             <span className="grid h-10 w-10 place-items-center rounded-full bg-yellow-200/10 text-yellow-400"><Sun size={23} />
-                            </span>Smart engineering<br />for a brighter future</div>
+                            </span>Smart engineering<br />for a brighter future
+                        </div>
                         <span className="absolute bottom-3 left-0 text-[9px] font-extrabold tracking-widest text-red-900 [text-shadow:0_1px_5px_#0B1F4D]">01 / SOLAR MADE PRACTICAL</span></div>
                     <div>
                         <span className="text-xs font-extrabold uppercase tracking-[.16em] text-solar">Why Smart Engineer Solar Wala</span>
                         <h2 className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight text-navy sm:text-4xl lg:text-5xl">A smarter way to make the sun work for you.</h2>
                         <p className="mt-4 text-sm leading-7 text-navy/70 sm:text-base">Good solar starts with good engineering. We help you navigate products, system choices and installation with clear, dependable support from the first conversation.</p>
-                        <div className="my-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <div className="my-6 grid grid-cols-1  gap-4 sm:grid-cols-2">
                             {advantages.map(([title, detail], index) => <div key={title} className="flex gap-3">
-                                <span className="mt-0.5 font-display text-[14px] font-extrabold text-solar">0{index + 1}</span>
-                                <div>
+                                <span className="mt-0.5 font-display text-[14px]  font-extrabold text-solar">0{index + 1}</span>
+                                <div className='border-l-2 pl-3 rounded-l-lg border-blue-500 border-1 py-.5'>
                                     <h3 className="text-[15px] font-extrabold text-navy">{title}</h3>
                                     <p className="mt-.5 text-[12px] leading-5 text-navy/65">{detail}</p></div></div>)}
                         </div>
@@ -145,13 +147,24 @@ export default function HomePage() {
 
             <section className="py-16 sm:py-20 lg:py-16">
                 <div className="mx-auto w-[min(1160px,calc(100%-36px))]">
-                    <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><SectionHeading eyebrow="A look at solar" title="A brighter view of what’s possible." text="Explore solar installation inspiration for homes and businesses." /><Link to="/gallery" className="mb-8 inline-flex shrink-0 items-center gap-2 text-sm font-extrabold text-navy transition hover:gap-3 hover:text-solar">View gallery <ArrowRight size={17} className="text-solar" /></Link></div><ImageGallery limit={3} /><p className="mt-4 text-[10px] leading-5 text-navy/60">Illustrative royalty-free solar photography. Images are not presented as completed company projects.</p></div>
+                    <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                        <SectionHeading eyebrow="A look at solar" title="A brighter view of what’s possible." text="Explore solar installation inspiration for homes and businesses." /><Link to="/gallery" className="mb-8 inline-flex shrink-0 items-center gap-2 text-sm font-extrabold text-navy transition hover:gap-3 hover:text-solar">View gallery <ArrowRight size={17} className="text-solar" /></Link></div>
+                    <ImageGallery limit={3} /><p className="mt-4 text-[10px] leading-5 text-navy/60">Illustrative royalty-free solar photography. Images are not presented as completed company projects.</p></div>
             </section>
 
             <FAQSection items={faqItems} />
 
             <section className="py-12 sm:py-6">
-                <div className="relative mx-auto w-[min(1160px,calc(100%-36px))] overflow-hidden rounded-2xl bg-navy px-6 py-10 text-white sm:px-12 sm:py-14"><Sun size={210} strokeWidth={0.65} className="absolute -right-10 top-1/2 -translate-y-1/2 text-solar/15" /><div className="relative z-10 max-w-2xl"><span className="text-xs font-extrabold uppercase tracking-[.16em] text-solar">Your next step starts here</span><h2 className="mt-3 font-display text-3xl font-bold leading-tight sm:text-5xl">Start Your Solar Journey Today</h2><p className="mt-3 max-w-xl text-sm leading-7 text-white/80">Contact Smart Engineer Solar Wala for professional solar consultancy and installation services.</p><Link to="/contact" className="mt-5 inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3.5 text-sm font-bold text-navy transition hover:bg-solar hover:text-white">Contact Us <ArrowRight size={18} /></Link></div><div className="absolute bottom-5 right-6 hidden items-center gap-2 text-xs leading-5 text-white/75 sm:flex"><Sparkles size={18} className="text-solar" />Let’s make clean energy<br />work for you.</div></div>
+                <div className="relative mx-auto w-[min(1160px,calc(100%-36px))] overflow-hidden rounded-2xl bg-navy px-6 py-10 text-white sm:px-12 sm:py-14">
+                    <Sun size={210} strokeWidth={0.65} className="absolute -right-10 top-1/2 -translate-y-1/2 text-solar/15" />
+                    {/* <img src='../images/homeroof.jpg' alt="Solar panels installed on a home rooftop" className="h-full opacity-.5" /> */}
+
+                    <div className="relative z-10 max-w-2xl"><span className="text-xs font-extrabold uppercase tracking-[.16em] text-solar">Your next step starts here</span>
+                        <h2 className="mt-3 font-display text-3xl font-bold leading-tight sm:text-5xl">Start Your Solar Journey Today</h2>
+                        <p className="mt-3 max-w-xl text-sm leading-7 text-white/80">Contact Smart Engineer Solar Wala for professional solar consultancy and installation services.</p>
+                        <Link to="/contact" className="mt-5 inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3.5 text-sm font-bold text-navy transition hover:bg-solar hover:text-white">Contact Us <ArrowRight size={18} /></Link></div>
+                    <div className="absolute bottom-5 right-6 hidden items-center gap-2 text-xs leading-5 text-white/75 sm:flex">
+                        <Sparkles size={18} className="text-solar" />Let’s make clean energy<br />work for you.</div></div>
             </section>
         </main>
     </PageShell>;
