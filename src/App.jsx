@@ -24,7 +24,7 @@ export default function App() {
         <Route path="/contact" element={<ContactPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
-      {/* {welcomeOpen && <WelcomeContactPopup onClose={() => setWelcomeOpen(false)} />} */}
+      {welcomeOpen && <WelcomeContactPopup onClose={() => setWelcomeOpen(false)} />}
     </div>
   );
 }

@@ -8,12 +8,12 @@ export function SectionHeading({ eyebrow, title, text, centered = false }) {
   return <div className={`mb-8 max-w-3xl sm:mb-10 ${centered ? 'mx-auto text-center' : ''}`}>
     <span className="text-xs font-extrabold uppercase tracking-[.16em] text-solar">{eyebrow}</span>
     <h2 className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight text-navy sm:text-4xl lg:text-5xl">{title}</h2>
-    {text && <p className="mt-3 max-w-2xl text-sm leading-7 text-navy/70 sm:text-base">{text}</p>}
+    {text && <p className="mt-2 max-w-2xl text-sm leading-7 text-navy/70 sm:text-base">{text}</p>}
   </div>;
 }
 
 export function FAQSection({ items }) {
-  return <section className="bg-navy/[.035] py-16 sm:py-20 lg:py-24">
+  return <section className="bg-navy/[.035] py-16 sm:py-20 lg:py-8">
     <div className="mx-auto grid w-[min(1160px,calc(100%-36px))] gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
       <div>
         <span className="text-xs font-extrabold uppercase tracking-[.16em] text-solar">Good to know</span>
@@ -63,8 +63,8 @@ export function BrandCard({ brand, index = 0 }) {
     </Link>
     <div className="p-5">
       <div className="flex items-center justify-between gap-2"><h3 className="font-display text-base font-extrabold tracking-wide text-navy">{brand.name}</h3><span className="grid h-6 w-6 place-items-center rounded-full bg-solar/10 text-solar"><Check size={14} /></span></div>
-      <p className="my-3 min-h-14 text-xs leading-6 text-navy/70">{brand.description}</p>
-      <Link to={`/solar-brands/${brand.slug}`} className="inline-flex items-center gap-2 text-xs font-extrabold text-navy transition hover:gap-3 hover:text-solar">View Details <ArrowRight size={16} className="text-solar" /></Link>
+      <p className=" text-[14px] text-justify mt-1 text-navy/70">{brand.description}</p>
+      <Link to={`/solar-brands/${brand.slug}`} className="inline-flex items-center gap-2 text-xs bg-amber-200 px-3 py-1.5 rounded-lg mt-3 font-extrabold text-navy transition hover:gap-3 hover:text-solar">View Details <ArrowRight size={16} className="text-solar" /></Link>
     </div>
   </article>;
 }

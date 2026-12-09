@@ -29,16 +29,19 @@ export function Header() {
                         className="md:h-24 md:w-28 w-14 h-14 object-contain "
                     />
                 </div>
-                <nav className={`${menuOpen ? 'flex' : 'hidden'} absolute left-0 right-0 top-[68px] flex-col gap-0 border-b border-navy/10 bg-white px-[18px] pb-5 shadow-lg sm:top-[74px] sm:px-6 lg:static lg:flex lg:flex-row lg:items-center lg:gap-6 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`} aria-label="Main navigation">
+
+                <nav className={`${menuOpen ? 'flex' : 'hidden'} absolute left-0 right-0 top-[68px] flex-col gap-0 border-b border-navy/10 bg-white px-[24px] pb-5 shadow-lg sm:top-[74px] sm:px-6 lg:static lg:flex lg:flex-row lg:items-center lg:gap-6 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`} aria-label="Main navigation">
                     {navigation.map(([label, path]) => (
                         <NavLink key={path} to={path} end={path === '/'} onClick={() => setMenuOpen(false)} className={({ isActive }) => `relative py-3 text-[17px] font-semibold text-navy transition hover:text-solar sm:py-7 lg:after:absolute lg:after:bottom-5 lg:after:left-0 lg:after:h-0.5 lg:after:w-full lg:after:origin-left lg:after:bg-solar lg:after:transition-transform ${(isActive || (path === '/solar-brands' && location.pathname.startsWith('/solar-brands'))) ? 'text-solar lg:after:scale-x-100' : 'lg:after:scale-x-0'}`}>{label}</NavLink>
                     ))}
-                    <Link to="/contact" onClick={() => setMenuOpen(false)} className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg border border-solar bg-solar px-4 py-3 text-xs font-bold text-white transition hover:-translate-y-0.5 hover:border-navy hover:bg-navy lg:hidden">Get Solar Consultation <ArrowRight size={16} /></Link>
+                    <Link to="/contact" onClick={() => setMenuOpen(false)} className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg border border-solar bg-solar px-4 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:border-navy hover:bg-navy lg:hidden">Get Solar Consultation <ArrowRight size={16} /></Link>
                 </nav>
-                <Link to="/contact" className="hidden items-center justify-center gap-2 rounded-lg border border-solar bg-solar px-4 py-3 text-xs font-bold text-white transition hover:-translate-y-0.5 hover:border-navy hover:bg-navy lg:inline-flex">Get Solar Consultation <ArrowRight size={16} /></Link>
+
+                <Link to="/contact" className="hidden items-center justify-center gap-2 rounded-lg border border-solar bg-solar px-4 py-2 text-[14px] font-bold text-white transition hover:-translate-y-0.5 hover:border-navy hover:bg-navy lg:inline-flex">Get Solar Consultation <ArrowRight size={16} /></Link>
                 <button type="button" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} className="grid h-10 w-10 place-items-center rounded-lg border border-navy/15 bg-white text-navy lg:hidden">
                     {menuOpen ? <X size={22} /> : <Menu size={22} />}
                 </button>
+
             </div>
         </header>
     );
