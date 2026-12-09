@@ -57,7 +57,7 @@ export default function HomePage() {
 
                     <div className="relative mx-auto w-full max-w-lg pb-7 pr-3 lg:justify-self-end">
                         <div className="relative h-[300px] overflow-hidden rounded-2xl border-[6px] border-white/15 shadow-2xl sm:h-[370px] lg:h-[420px] lg:rounded-tr-[5rem]">
-                            <img src='../../public/images/homeroof.jpg' alt="Solar panels installed on a home rooftop" className="h-full w-full object-cover" />
+                            <img src='../images/homeroof.jpg' alt="Solar panels installed on a home rooftop" className="h-full w-full object-cover" />
                             <span className="absolute bottom-4 left-4 inline-flex items-center gap-3 rounded-md bg-white px-3 py-2.5 text-[11px] font-bold text-navy"><span className="h-2 w-2 rounded-full bg-solar" />Clean energy, built around you</span></div>
                         <div className="absolute -bottom-1 right-0 flex min-w-[230px] items-center gap-3 rounded-xl bg-white p-3.5 text-navy shadow-xl sm:p-4">
                             <span className="grid h-10 w-10 place-items-center rounded-lg bg-yellow/10 text-yellow-400">
