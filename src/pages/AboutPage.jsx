@@ -1,55 +1,228 @@
-import { ArrowRight, Award, BatteryCharging, Building2, Check, ClipboardCheck, Factory, House, Network, Sun, Wrench } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import { ArrowRight, Award, Building2, Calendar, ClipboardCheck, Compass, Download, DraftingCompass, Eye, FileText, HardHat, House, Mail, MapPin, Minus, PackageCheck, Phone, Plus, Quote, Search, ShieldCheck, Star, Sun, Target, Upload, Users, Wrench, X, ChevronLeft, ChevronRight, Layers, ThumbsUp, Headset, Lightbulb } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { photos } from '../data.js';
 import BrandMark from '../components/BrandMark.jsx';
-import { PageHero, SectionHeading } from '../components/ContentUI.jsx';
+import { SectionHeading } from '../components/ContentUI.jsx';
 import { PageShell } from '../components/SiteLayout.jsx';
+import { Counter, IconBox, Item, Reveal, Stagger } from './motionAbout.jsx';
+import { brandPath, brands, business, certCategories, certificates, faqs, stats, testimonials } from './aboutData.js';
+
+const wrap = 'mx-auto w-[min(1160px,calc(100%-36px))]';
+const Section = ({ alt, id, children }) => <section id={id} className={`py-16 sm:py-20 lg:py-24 ${alt ? 'bg-navy/[.035]' : ''}`}><div className={wrap}>{children}</div></section>;
+const Heading = (p) => <Reveal><SectionHeading {...p} /></Reveal>;
+const Eyebrow = ({ children }) => <span className="text-xs font-extrabold uppercase tracking-[.16em] text-solar">{children}</span>;
+const card = 'rounded-xl border border-navy/10 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg';
+const btnDark = 'inline-flex items-center gap-2 rounded-lg bg-navy px-5 py-3.5 text-sm font-bold text-white transition hover:bg-solar';
+const btnLight = 'inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3.5 text-sm font-bold text-navy transition hover:bg-solar hover:text-white';
+const tel = business.phone && `tel:${business.phone.replace(/[^+\d]/g, '')}`;
+const heroImg = photos.residential ?? photos.commercial;
 
 const services = [
-  { icon: House, title: 'Residential solar', description: 'Rooftop solar options planned around your home, energy use and site.' },
-  { icon: Building2, title: 'Commercial solar', description: 'Solar solutions for shops, offices and commercial properties.' },
-  { icon: Factory, title: 'Industrial solar', description: 'System planning for factories and larger energy requirements.' },
-  { icon: Network, title: 'On-grid systems', description: 'Grid-connected solar options for properties with a utility connection.' },
-  { icon: BatteryCharging, title: 'Off-grid systems', description: 'Solar and storage options for sites that need independent power.' },
-  { icon: Sun, title: 'Hybrid systems', description: 'A considered mix of solar, battery storage and grid electricity.' },
+  [House, 'Residential Solar Solutions', 'Rooftop solar options planned around your home, energy use and site.'],
+  [Building2, 'Commercial Solar Solutions', 'Solar solutions for shops, offices and commercial properties.'],
+  [Sun, 'Rooftop Solar Installation', 'Careful installation and system setup for your rooftop.'],
+  [Lightbulb, 'Solar Consultation', 'Clear guidance on system types, products and next steps.'],
+  [DraftingCompass, 'Solar System Design', 'System layouts planned around your needs, space and budget.'],
+  [Wrench, 'Maintenance & Support', 'Guidance and support to keep your system running well.'],
+];
+const why = [
+  [Layers, 'Multiple Solar Brand Options', 'Compare products from different brands for your project.'],
+  [Building2, 'Residential & Commercial Solutions', 'Support for homes as well as commercial properties.'],
+  [HardHat, 'Professional Installation', 'Installation planned around your property requirements.'],
+  [ShieldCheck, 'Quality-Focused Products', 'Explore products from recognized solar brands.'],
+  [ThumbsUp, 'Customer-Oriented Service', 'Clear guidance and straightforward communication.'],
+  [Headset, 'Installation & Maintenance Support', 'Help during installation and after it.'],
+];
+const steps = [
+  [Users, 'Customer Consultation'], [Search, 'Site Inspection'], [DraftingCompass, 'Solar System Design'],
+  [PackageCheck, 'Product Selection'], [HardHat, 'Professional Installation'], [ClipboardCheck, 'Testing & After-Sales Support'],
 ];
 
-const strengths = [
-  ['Trusted product options', 'Explore solar products from recognized brands and discuss what suits your project.'],
-  ['Thoughtful cost planning', 'Compare system options based on your needs, site and budget.'],
-  ['Professional installation', 'Plan installation and system setup around your property requirements.'],
-  ['Support after installation', 'Get guidance on maintenance and ongoing system care.'],
-];
+// Decorative solar light: a rising sun with rays, sitting behind a soft wave that blends into the next section
+function SolarLightSvg() {
+  const rays = Array.from({ length: 11 }, (_, i) => {
+    const a = ((i + 1) * 15 * Math.PI) / 180; // 15° … 165°
+    const [r1, r2] = i % 2 ? [78, 130] : [78, 160];
+    return { x1: 200 + r1 * Math.cos(a), y1: 200 - r1 * Math.sin(a), x2: 200 + r2 * Math.cos(a), y2: 200 - r2 * Math.sin(a) };
+  });
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-0">
+      {/* Sun + rays */}
+      <svg viewBox="0 0 400 200" className="absolute bottom-0 left-1/2 w-[min(520px,92%)] -translate-x-1/2">
+        <defs>
+          <radialGradient id="sunGlow" cx="50%" cy="100%" r="100%">
+            <stop offset="0%" stopColor="currentColor" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <g className="text-yellow-400">
+          <circle cx="200" cy="200" r="150" fill="url(#sunGlow)" />
+          {rays.map((r, i) => <line key={i} {...r} stroke="currentColor" strokeWidth="4" strokeLinecap="round" opacity="0.7" />)}
+          <circle cx="200" cy="200" r="58" fill="currentColor" />
+          <circle cx="200" cy="200" r="58" fill="none" stroke="#fff" strokeOpacity="0.35" strokeWidth="3" />
+        </g>
+      </svg>
+      {/* Wave divider (fill matches the page background below the hero) */}
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none" className="relative block h-14 w-full sm:h-20 lg:h-24">
+        <path d="M0 100 C240 150 480 150 720 112 C960 74 1200 60 1440 100 L1440 160 L0 160 Z" className="fill-solar/30" transform="translate(0 -10)" />
+        <path d="M0 110 C240 160 480 160 720 122 C960 84 1200 70 1440 110 L1440 160 L0 160 Z" className="fill-white" />
+      </svg>
+    </div>
+  );
+}
 
-const process = [
-  ['Free consultation', 'Discuss your electricity needs, goals and questions with our team.'],
-  ['Site inspection', 'Review the rooftop or installation site and practical requirements.'],
-  ['System selection', 'Compare suitable system types, products and project options.'],
-  ['Installation', 'Coordinate installation and system setup for your property.'],
-  ['After-sales support', 'Get maintenance guidance and support after installation.'],
-];
+function Hero() {
+  return <section className="relative overflow-hidden bg-navy text-white">
+    <SolarLightSvg />
+    <div className={`${wrap} relative z-10 grid items-center gap-10 pb-28 pt-14 sm:pb-36 sm:pt-20 lg:grid-cols-2 lg:gap-14 lg:pb-40`}>
+      <Stagger gap={0.1}>
+        <Item as="nav"><ol className="flex items-center gap-2 text-xs text-white/70" aria-label="Breadcrumb"><li><Link to="/" className="hover:text-solar">Home</Link></li><li aria-hidden>/</li><li aria-current="page" className="text-white">About Us</li></ol></Item>
+        <Item as="p" className="mt-6"><Eyebrow>About Engineer Solar Vala</Eyebrow></Item>
+        <Item as="h1" className="mt-3 font-display text-4xl font-bold leading-tight sm:text-5xl">Powering a Brighter Future with Solar Energy</Item>
+        <Item as="p" className="mt-4 max-w-xl text-sm leading-7 text-white/75">Engineer Solar Vala is a solar vendor and solutions provider in Bithoor, Uttar Pradesh. We work with multiple solar brands and help homes and businesses with products, consultation, installation and support.</Item>
+        <Item className="mt-7"><Link to="/solutions" className={btnLight}>Explore Our Solutions <ArrowRight size={17} /></Link></Item>
+      </Stagger>
+      <Reveal delay={0.15} className="relative"><img src={heroImg} alt="Solar panels installed on a rooftop" className="aspect-[4/3] w-full rounded-2xl object-cover shadow-2xl" /></Reveal>
+    </div>
+  </section>;
+}
+
+function Who() {
+  return <Section><div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+    <Reveal className="relative">
+      <img src={photos.commercial} alt="Solar installation at a commercial property" loading="lazy" className="aspect-[4/5] w-full rounded-2xl object-cover" />
+      <div className="absolute -bottom-5 left-4 rounded-xl  p-4 ">
+        <BrandMark light />
+      </div>
+    </Reveal>
+    <Stagger><Item as="p">
+      <Eyebrow>Who we are</Eyebrow></Item>
+      <Item as="h2" className="mt-3 font-display text-3xl font-bold leading-tight text-navy sm:text-4xl">A trusted partner for your move to clean energy.</Item>
+      <Item as="p" className="mt-4 text-sm leading-7 text-navy/70">Engineer Solar Vala provides residential and commercial solar solutions, from comparing products and system types to planning installation and after-sales care.</Item>
+      <Item as="p" className="mt-3 text-sm leading-7 text-navy/70">We are committed to quality, customer satisfaction and clean energy. Our team is based in Bithoor, Uttar Pradesh, and we work with you to find a system that fits your property and budget.</Item>
+      <Item className="my-6 flex flex-wrap gap-2">{['Quality', 'Customer satisfaction', 'Clean energy'].map((t) => <span key={t} className="inline-flex items-center gap-2 rounded border border-navy/10 px-3 py-2 text-[11px] font-bold text-navy"><ShieldCheck size={15} className="text-solar" />{t}</span>)}</Item>
+      <Item className="flex items-center gap-2 text-sm font-semibold text-navy">
+        <MapPin size={17} className="text-solar" />Bithoor, Uttar Pradesh</Item>
+    </Stagger></div></Section>;
+}
+
+function MissionVision() {
+  const items = [[Target, 'Our Mission', 'To make solar energy accessible, reliable and affordable for homes and businesses.', true], [Eye, 'Our Vision', 'To contribute to a cleaner and more sustainable future powered by clean energy.', false]];
+  return <Section alt><Stagger className="grid gap-5 lg:grid-cols-2">{items.map(([Icon, t, d, dark]) => <Item as="article" key={t} className={`rounded-2xl p-6 sm:p-8 ${dark ? 'bg-navy text-white' : 'border border-navy/10 bg-white text-navy'}`}>
+    <IconBox icon={Icon} size={24} className={`h-12 w-12 rounded-xl ${dark ? 'bg-solar/15' : 'bg-solar/10'} text-solar`} />
+    <h2 className="mt-5 font-display text-2xl font-bold">{t}</h2><p className={`mt-3 text-sm leading-7 ${dark ? 'text-white/75' : 'text-navy/70'}`}>{d}</p></Item>)}</Stagger></Section>;
+}
+
+const CardGrid = ({ items, cols = 'lg:grid-cols-3' }) => <Stagger className={`grid gap-4 sm:grid-cols-2 ${cols}`}>{items.map(([Icon, t, d]) => <Item as="article" key={t} className={card}><IconBox icon={Icon} /><h3 className="mt-4 font-display text-base font-bold text-navy">{t}</h3><p className="mt-2 text-xs leading-6 text-navy/70">{d}</p></Item>)}</Stagger>;
+
+function Brands() {
+  if (!brands.length) return null;
+  return <Section alt><Heading eyebrow="Brand partners" title="Solar brands we work with." text="Select a brand to see its details." />
+    <Stagger gap={0.08} className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">{brands.map((b) => <Item key={b.slug ?? b.name}><Link to={brandPath(b)} aria-label={`View ${b.name}`} className={`${card} grid h-32 place-items-center`}>
+      {b.logo ? <img src={b.logo} alt={b.name} loading="lazy" className="max-h-16 max-w-[80%] object-contain" /> : <span className="font-display font-bold text-navy">{b.name}</span>}</Link></Item>)}</Stagger></Section>;
+}
+
+function Certificates() {
+  const [cat, setCat] = useState('All'); const [open, setOpen] = useState(null);
+  const list = cat === 'All' ? certificates : certificates.filter((c) => c.category === cat);
+  const close = () => setOpen(null);
+  useEffect(() => { if (!open) return; const k = (e) => e.key === 'Escape' && close(); window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [open]);
+  return <Section>
+    <Heading eyebrow="Certifications & documents" title="Registrations and credentials." text="Verified documents for your confidence." />
+    {certificates.length > 0 && 
+    <div className="mb-6 flex flex-wrap gap-2" role="tablist">{['All', ...certCategories].map((c) => <button key={c} role="tab" aria-selected={cat === c} onClick={() => setCat(c)} className={`rounded-full border px-4 py-2 text-xs font-bold transition ${cat === c ? 'border-navy bg-navy text-white' : 'border-navy/15 text-navy hover:border-solar'}`}>{c}</button>)}</div>}
+    <Stagger key={cat} gap={0.08} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {certificates.length === 0 ? certCategories.map((c) =>
+         <Item as="article" key={c} className="rounded-xl border border-dashed border-navy/25 bg-white p-5 text-center">
+        <IconBox icon={Award} className="mx-auto h-12 w-12 rounded-xl bg-solar/10 text-solar" /><h3 className="mt-4 font-display text-base font-bold text-navy">{c}</h3>
+        <p className="mt-2 text-xs leading-6 text-navy/60">Document coming soon. Ask our team for current details.</p>
+        {business.adminCertificatesPath && <Link to={business.adminCertificatesPath} className="mt-4 inline-flex items-center gap-2 text-xs font-extrabold text-solar"><Upload size={15} />Upload Certificate</Link>}</Item>)
+        : list.map((c) => 
+        <Item as="article" key={c.title}><button onClick={() => setOpen(c)} className={`${card} group w-full overflow-hidden p-0 text-left`} aria-label={`Preview ${c.title}`}>
+          <div className="aspect-[4/3] overflow-hidden bg-navy/[.035]">{c.image ? <img src={c.image} alt={c.title} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" /> : <FileText className="m-auto mt-16 text-navy/30" size={40} />}</div>
+          <div className="p-4"><h3 className="font-display text-sm font-bold text-navy">{c.title}</h3>{c.issuer && <p className="mt-1 text-xs text-navy/65">{c.issuer}</p>}{c.date && <p className="mt-1 flex items-center gap-1 text-[11px] text-navy/55"><Calendar size={12} />{c.date}</p>}</div></button></Item>)}
+    </Stagger>
+    <AnimatePresence>{open && 
+      <motion.div className="fixed inset-0 z-50 grid place-items-center bg-navy/80 p-4" role="dialog" aria-modal="true" aria-label={open.title} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={close}>
+      <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 20, opacity: 0 }} transition={{ duration: 0.3, ease: 'easeOut' }} className="relative max-h-[90vh] w-full max-w-3xl overflow-auto rounded-2xl bg-white p-4" onClick={(e) => e.stopPropagation()}>
+        <button autoFocus onClick={close} aria-label="Close preview" className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-navy text-white"><X size={18} /></button>
+        {open.image && <img src={open.image} alt={open.title} className="mx-auto max-h-[70vh] rounded-lg object-contain" />}
+        <h3 className="mt-3 font-display text-lg font-bold text-navy">{open.title}</h3>
+        <p className="text-xs text-navy/65">{[open.issuer, open.date].filter(Boolean).join(' · ')}</p>
+        {open.file && <a href={open.file} download className={`${btnDark} mt-3`}><Download size={16} />Download</a>}
+      </motion.div></motion.div>}</AnimatePresence></Section>;
+}
+
+function Process() {
+  return <Section alt><Heading eyebrow="Our work process" title="From first conversation to ongoing care." />
+    <div className="relative"><motion.div aria-hidden initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 1.2, ease: 'easeOut' }} className="absolute left-[8%] right-[8%] top-7 hidden h-0.5 origin-left bg-solar/40 lg:block" />
+      <Stagger gap={0.12}><ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-6">{steps.map(([Icon, t], i) => <Item as="li" key={t} className="relative text-center">
+        <IconBox icon={Icon} className="relative z-10 mx-auto h-14 w-14 rounded-full border-2 border-solar bg-white text-solar" /><span className="mt-3 block font-display text-xs font-extrabold text-solar">0{i + 1}</span><h3 className="mt-1 font-display text-sm font-bold text-navy">{t}</h3></Item>)}</ol></Stagger></div></Section>;
+}
+
+function Achievements() {
+  const shown = stats.filter((s) => s.value);
+  if (!shown.length) return null;
+  return <section className="bg-navy py-16 text-white"><div className={wrap}><Heading eyebrow="Our achievements" title="Our journey in numbers." />
+    <Stagger className="grid grid-cols-2 gap-6 lg:grid-cols-4">{shown.map((s) => <Item key={s.label} className="text-center"><div className="font-display text-4xl font-bold text-solar"><Counter value={s.value} suffix={s.suffix} /></div><p className="mt-1 text-xs text-white/75">{s.label}</p></Item>)}</Stagger></div></section>;
+}
+
+function Testimonials() {
+  const [i, setI] = useState(0);
+  if (!testimonials.length) return null;
+  const t = testimonials[i]; const go = (d) => setI((i + d + testimonials.length) % testimonials.length);
+  return <Section><Heading eyebrow="Testimonials" title="What our customers say." />
+    <Reveal className="mx-auto max-w-2xl rounded-2xl border border-navy/10 bg-white p-6 text-center sm:p-8" aria-live="polite">
+      <Quote className="mx-auto text-solar" size={28} />
+      <AnimatePresence mode="wait"><motion.div key={i} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.4, ease: 'easeOut' }}>
+        <div className="mt-3 flex justify-center gap-1" aria-label={`${t.rating} out of 5 stars`}>{[1, 2, 3, 4, 5].map((n) => <Star key={n} size={16} className={n <= t.rating ? 'fill-solar text-solar' : 'text-navy/20'} />)}</div>
+        <p className="mt-4 text-sm leading-7 text-navy/75">{t.text}</p><p className="mt-4 font-display font-bold text-navy">{t.name}</p><p className="text-xs text-navy/60">{t.location}</p></motion.div></AnimatePresence>
+      {testimonials.length > 1 && <div className="mt-5 flex justify-center gap-3"><button onClick={() => go(-1)} aria-label="Previous testimonial" className="grid h-10 w-10 place-items-center rounded-full border border-navy/15 hover:bg-solar hover:text-white"><ChevronLeft size={18} /></button><button onClick={() => go(1)} aria-label="Next testimonial" className="grid h-10 w-10 place-items-center rounded-full border border-navy/15 hover:bg-solar hover:text-white"><ChevronRight size={18} /></button></div>}
+    </Reveal></Section>;
+}
+
+function FAQ() {
+  const [open, setOpen] = useState(0);
+  return <Section alt><Heading eyebrow="FAQ" title="Questions, answered." /><Stagger gap={0.08} className="mx-auto max-w-3xl space-y-3">{faqs.map(([q, a], i) => {
+    const on = open === i; return <Item key={q} className="rounded-xl border border-navy/10 bg-white">
+      <h3><button id={`faq-b${i}`} aria-expanded={on} aria-controls={`faq-p${i}`} onClick={() => setOpen(on ? -1 : i)} className="flex w-full items-center justify-between gap-4 p-4 text-left text-sm font-bold text-navy"><span>{q}</span>{on ? <Minus size={18} className="shrink-0 text-solar" /> : <Plus size={18} className="shrink-0 text-solar" />}</button></h3>
+      <AnimatePresence initial={false}>{on && <motion.div id={`faq-p${i}`} role="region" aria-labelledby={`faq-b${i}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: 'easeOut' }} className="overflow-hidden"><p className="px-4 pb-4 text-xs leading-6 text-navy/70">{a}</p></motion.div>}</AnimatePresence></Item>;
+  })}</Stagger></Section>;
+}
+
+function Office() {
+  const dir = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${business.name} ${business.address}`)}`;
+  const rows = [[MapPin, business.address], business.phone && [Phone, business.phone, tel], business.email && [Mail, business.email, `mailto:${business.email}`]].filter(Boolean);
+  return <Section><Heading eyebrow="Visit our office" title={business.name} />
+    <div className="grid gap-6 lg:grid-cols-2"><Stagger className="rounded-2xl border border-navy/10 bg-white p-6">{rows.map(([Icon, text, href]) => <Item key={text} className="flex items-start gap-3 py-2 text-sm text-navy"><Icon size={18} className="mt-0.5 shrink-0 text-solar" />{href ? <a href={href} className="hover:text-solar">{text}</a> : text}</Item>)}
+      <Item className="mt-4 flex flex-wrap gap-3">{tel && <a href={tel} className={btnDark}><Phone size={16} />Call Now</a>}<a href={dir} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-navy/15 px-5 py-3.5 text-sm font-bold text-navy hover:border-solar"><Compass size={16} />Get Directions</a></Item></Stagger>
+      <Reveal className="min-h-[280px] overflow-hidden rounded-2xl bg-navy/[.035]">{business.mapEmbedUrl ? <iframe title="Engineer Solar Vala office location" src={business.mapEmbedUrl} loading="lazy" className="h-full min-h-[280px] w-full border-0" /> : <div className="grid h-full min-h-[280px] place-items-center p-6 text-center text-xs text-navy/60">Map available once the exact office location is added.</div>}</Reveal></div></Section>;
+}
+
+function FinalCTA() {
+  return <section className="pb-16 sm:pb-20"><div className={wrap}><Reveal className="relative overflow-hidden rounded-2xl bg-navy px-6 py-10 text-white sm:px-10 sm:py-12">
+    <Sun size={150} strokeWidth={0.7} aria-hidden className="absolute -right-5 top-1/2 -translate-y-1/2 text-solar/15" />
+    <div className="relative z-10 max-w-2xl"><h2 className="font-display text-3xl font-bold leading-tight sm:text-4xl">Ready to Switch to Solar Energy?</h2><p className="mt-3 text-sm leading-7 text-white/75">Let’s find the right solar solution for your home or business.</p>
+      <div className="mt-5 flex flex-wrap gap-3">{tel ? <a href={tel} className={btnLight}><Phone size={16} />Call Us Today</a> : <Link to="/contact" className={btnLight}><Phone size={16} />Call Us Today</Link>}<Link to="/solutions" className="inline-flex items-center gap-2 rounded-lg border border-white/30 px-5 py-3.5 text-sm font-bold hover:bg-solar">Explore Solar Solutions <ArrowRight size={17} /></Link></div></div></Reveal></div></section>;
+}
 
 export default function AboutPage() {
-  return <PageShell><main>
-    <PageHero eyebrow="About Smart Engineer Solar Wala" title="Powering your future with practical solar energy." text="We help homes and businesses explore reliable solar solutions with clear guidance, carefully planned installations and support throughout the process." />
-
-    <section className="py-16 sm:py-20 lg:py-24"><div className="mx-auto grid w-[min(1160px,calc(100%-36px))] items-center gap-10 lg:grid-cols-2 lg:gap-16">
-      <div className="relative min-h-[390px] overflow-hidden rounded-2xl bg-navy p-6 text-white sm:min-h-[500px] sm:p-8"><BrandMark light /><div className="relative z-10 mt-12 max-w-xs"><span className="text-xs font-extrabold uppercase tracking-[.16em] text-solar">Who we are</span><h2 className="mt-3 font-display text-3xl font-bold leading-tight">A personal, practical approach to solar.</h2></div><img src={photos.commercial} alt="Solar panels at a commercial property" loading="lazy" className="absolute bottom-0 right-0 h-1/2 w-4/5 rounded-tl-[5rem] object-cover opacity-75" /></div>
-      <div><span className="text-xs font-extrabold uppercase tracking-[.16em] text-solar">Solar, made clear</span><h2 className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight text-navy sm:text-4xl">A partner for your move to clean energy.</h2>
-      <p className="mt-4 text-sm leading-7 text-navy/70">Choosing solar can feel complex. We help make the process easier to understand, from comparing system types and products to planning installation and after-sales care.</p><p className="mt-3 text-sm leading-7 text-navy/70">Smart Engineer Solar Wala supports residential, commercial and industrial requirements. We work with you to explore a system that fits your energy needs, property and budget.</p><div className="my-6 flex flex-wrap gap-2">{['Residential & commercial', 'On-grid, off-grid & hybrid', 'Consultancy to service'].map((item) => <span key={item} className="inline-flex items-center gap-2 rounded border border-navy/10 px-3 py-2 text-[11px] font-bold text-navy"><Check size={15} className="text-solar" />{item}</span>)}</div><Link to="/contact" className="inline-flex items-center gap-2 rounded-lg bg-navy px-5 py-3.5 text-sm font-bold text-white transition hover:bg-solar">Talk with our team <ArrowRight size={17} /></Link></div>
-    </div></section>
-
-    <section className="bg-navy/[.035] py-16 sm:py-20 lg:py-24"><div className="mx-auto w-[min(1160px,calc(100%-36px))]"><SectionHeading eyebrow="What we do" title="Solar options for different needs." text="Explore the service types we can help you plan for your property or business." /><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{services.map(({ icon: Icon, title, description }) => <article key={title} className="rounded-xl border border-navy/10 bg-white p-5"><span className="grid h-11 w-11 place-items-center rounded-xl bg-solar/10 text-solar"><Icon size={22} /></span><h3 className="mt-4 font-display text-base font-bold text-navy">{title}</h3><p className="mt-2 text-xs leading-6 text-navy/70">{description}</p></article>)}</div></div></section>
-
-    <section className="py-16 sm:py-20 lg:py-24"><div className="mx-auto w-[min(1160px,calc(100%-36px))]"><SectionHeading eyebrow="Why choose us" title="Good service at every stage." /><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{strengths.map(([title, description]) => <article key={title} className="rounded-xl border border-navy/10 bg-white p-5"><span className="grid h-10 w-10 place-items-center rounded-lg bg-solar/10 text-solar"><Check size={20} /></span><h3 className="mt-4 font-display text-base font-bold text-navy">{title}</h3><p className="mt-2 text-xs leading-6 text-navy/70">{description}</p></article>)}</div></div></section>
-
-    <section className="bg-navy/[.035] py-16 sm:py-20 lg:py-24"><div className="mx-auto w-[min(1160px,calc(100%-36px))]"><SectionHeading eyebrow="Our working process" title="From first conversation to ongoing care." text="A clear process helps you understand the choices and next steps at every stage." /><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">{process.map(([title, description], index) => <article key={title} className="rounded-xl border border-navy/10 bg-white p-5"><span className="font-display text-xs font-extrabold text-solar">0{index + 1}</span><h3 className="mt-4 font-display text-base font-bold text-navy">{title}</h3><p className="mt-2 text-xs leading-6 text-navy/70">{description}</p></article>)}</div></div></section>
-
-    <section className="py-16 sm:py-20 lg:py-24"><div className="mx-auto grid w-[min(1160px,calc(100%-36px))] gap-5 lg:grid-cols-2">
-      <article className="rounded-2xl bg-navy p-6 text-white sm:p-8"><span className="grid h-12 w-12 place-items-center rounded-xl bg-solar/15 text-solar"><Sun size={24} /></span><h2 className="mt-5 font-display text-2xl font-bold">Our mission</h2><p className="mt-3 text-sm leading-7 text-white/75">To make clean, affordable solar energy easier to understand and access for homes and businesses, supporting a greener and more sustainable India.</p></article>
-      <article className="rounded-2xl border border-navy/10 bg-white p-6 sm:p-8"><span className="grid h-12 w-12 place-items-center rounded-xl bg-solar/10 text-solar"><ClipboardCheck size={24} /></span><h2 className="mt-5 font-display text-2xl font-bold text-navy">Experience &amp; vendor credentials</h2><p className="mt-3 text-sm leading-7 text-navy/70">Every project has different requirements. Contact our team to discuss experience relevant to your installation and ask about vendor registration or certificates applicable to your project.</p><div className="mt-5 grid gap-3 sm:grid-cols-2"><div className="flex items-start gap-3 rounded-lg bg-navy/[.035] p-4"><Wrench size={19} className="mt-0.5 shrink-0 text-solar" /><div><h3 className="text-xs font-extrabold text-navy">Project experience</h3><p className="mt-1 text-[11px] leading-5 text-navy/65">Discuss experience with residential, commercial or industrial solar.</p></div></div><div className="flex items-start gap-3 rounded-lg bg-navy/[.035] p-4"><Award size={19} className="mt-0.5 shrink-0 text-solar" /><div><h3 className="text-xs font-extrabold text-navy">Vendor certificates</h3><p className="mt-1 text-[11px] leading-5 text-navy/65">Request details of current registrations and supporting documents.</p></div></div></div><Link to="/contact" className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-navy transition hover:gap-3 hover:text-solar">Ask our team <ArrowRight size={17} className="text-solar" /></Link></article>
-    </div></section>
-
-    <section className="pb-16 sm:pb-20"><div className="mx-auto w-[min(1160px,calc(100%-36px))]"><div className="relative overflow-hidden rounded-2xl bg-navy px-6 py-10 text-white sm:px-10 sm:py-12"><Award size={150} strokeWidth={0.7} className="absolute -right-5 top-1/2 -translate-y-1/2 text-solar/15" /><div className="relative z-10 max-w-2xl"><span className="text-xs font-extrabold uppercase tracking-[.16em] text-solar">Take the next step</span><h2 className="mt-3 font-display text-3xl font-bold leading-tight sm:text-4xl">Let’s make your property solar powered.</h2><p className="mt-3 text-sm leading-7 text-white/75">Tell us about your energy needs and we’ll help you explore the right next step.</p><Link to="/contact" className="mt-5 inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3.5 text-sm font-bold text-navy transition hover:bg-solar hover:text-white">Contact our team <ArrowRight size={17} /></Link></div></div></div></section>
-  </main></PageShell>;
+  return <PageShell>
+    <MotionConfig reducedMotion="user">
+      <main>
+    <Hero />
+    <Who />
+    <MissionVision />
+    <Section>
+      <Heading eyebrow="Our services" title="Solar solutions for every need." /><CardGrid items={services} /></Section>
+    <Brands />
+    <Certificates /><Process />
+    <Section>
+      <Heading eyebrow="Why choose us" title="Why Choose Engineer Solar Vala?" /><CardGrid items={why} /></Section>
+    <Achievements />
+    <Testimonials /><FAQ />
+    <Office /><FinalCTA />
+  </main></MotionConfig></PageShell>;
 }

@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { ArrowRight, MessageCircle, Phone, PhoneCall, Sun, X } from 'lucide-react';
 import { contactInfo } from '../data.js';
 import BrandMark from './BrandMark.jsx';
+import { Reveal, RevealItem } from './RevealMotion.jsx';
 
 export function ContactActions({ compact = false }) {
     const phone = contactInfo.phoneNumber.replace(/\D/g, '');
@@ -33,14 +34,14 @@ export function ContactActions({ compact = false }) {
 
 export function QuickContact() {
     return (
-        <section className="border-t border-navy/10 bg-solar/10 py-8 sm:py-10">
+        <section className="border-t border-navy/10 bg-solar/10 py-8 sm:py-10 print:hidden">
             <div className="mx-auto flex w-[min(1160px,calc(100%-36px))] flex-col items-start justify-between gap-5 sm:flex-row sm:items-center sm:gap-7">
-                <div>
-                    <span className="text-xs font-extrabold uppercase tracking-[.16em] text-solar">Talk to our team</span>
-                    <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-navy">Ready to explore solar?</h2>
-                    <p className="mt-1 text-xs text-navy/70">{contactInfo.displayNumber}</p>
-                </div>
-                <ContactActions compact />
+                <Reveal>
+                    <RevealItem delay={0}><span className="text-xs font-extrabold uppercase tracking-[.16em] text-solar">Talk to our team</span></RevealItem>
+                    <RevealItem delay={0.08}><h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-navy">Ready to explore solar?</h2></RevealItem>
+                    <RevealItem delay={0.16}><p className="mt-1 text-xs text-navy/70">{contactInfo.displayNumber}</p></RevealItem>
+                </Reveal>
+                <Reveal delay={0.24}><ContactActions compact /></Reveal>
             </div>
         </section>
     );
@@ -62,10 +63,10 @@ export function WelcomeContactPopup({ onClose }) {
 
     return (
         <div
-            className="fixed inset-0 z-[1000] grid place-items-center overflow-y-auto bg-navy/75 py-4 px-2 backdrop-blur-sm"
+            className="fixed inset-0 z-[1000] grid place-items-center overflow-y-auto bg-navy/75 py-4 px-2 backdrop-blur-sm print:hidden"
             onMouseDown={(event) => event.target === event.currentTarget && onClose()}
         >
-            <section role="dialog" aria-modal="true" aria-labelledby="welcome-title" className="relative max-h-[calc(100vh-2rem)] w-full max-w-[425px] overflow-y-auto rounded-2xl bg-white px-2 pb-5 pt-10 text-center text-navy shadow-2xl sm:px-6 sm:pt-8">
+            <section role="dialog" aria-modal="true" aria-labelledby="welcome-title" className="relative max-h-[calc(100vh-2rem)] w-full max-w-[425px] overflow-y-auto rounded-2xl bg-white px-4 pb-5 pt-10 text-center text-navy shadow-2xl sm:px-6 sm:pt-8">
 
                 <button type="button" aria-label="Close contact popup" onClick={onClose} className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border border-navy/15 bg-white text-navy transition hover:bg-navy hover:text-white">
                     <X size={20} />

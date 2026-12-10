@@ -1,5 +1,5 @@
 export const photos = {
-  hero: '/images/homeroof.jpg',
+  hero: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1800&q=85',
   rooftop: 'https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=1100&q=85',
   residential: 'https://images.unsplash.com/photo-1592833159155-c62df1b65634?auto=format&fit=crop&w=1100&q=85',
   panels: 'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1100&q=85',
@@ -15,6 +15,47 @@ export const contactInfo = {
   phoneNumber: '+91 63928 42733',
   whatsappNumber: '+91 63928 42733',
 };
+
+export const solarCalculatorConfig = {
+  capacityRange: { min: 1, max: 10 },
+  costPerKw: 60000,
+  roofAreaPerKw: 70,
+  monthlySavingsPerKw: 1000,
+  subsidy: {
+    1: { central: 30000, state: 15000, total: 45000 },
+    2: { central: 60000, state: 30000, total: 90000 },
+    3: { central: 78000, state: 30000, total: 108000 },
+  },
+};
+
+export function calculateSolarEstimate(capacity, costPerKw) {
+  const kw = Math.min(10, Math.max(1, Number(capacity) || 1));
+  const validCostPerKw = Math.min(200000, Math.max(10000, Number(costPerKw) || solarCalculatorConfig.costPerKw));
+  const subsidy = kw === 1
+    ? solarCalculatorConfig.subsidy[1]
+    : kw === 2
+      ? solarCalculatorConfig.subsidy[2]
+      : solarCalculatorConfig.subsidy[3];
+  const installationCost = kw * validCostPerKw;
+  const netCost = Math.max(installationCost - subsidy.total, 0);
+  const monthlySavings = kw * solarCalculatorConfig.monthlySavingsPerKw;
+  const annualSavings = monthlySavings * 12;
+
+  return {
+    capacity: kw,
+    costPerKw: validCostPerKw,
+    centralSubsidy: subsidy.central,
+    stateSubsidy: subsidy.state,
+    totalSubsidy: subsidy.total,
+    installationCost,
+    netCost,
+    monthlySavings,
+    annualSavings,
+    twentyFiveYearSavings: annualSavings * 25,
+    roofArea: kw * solarCalculatorConfig.roofAreaPerKw,
+    provisional: kw > 5,
+  };
+}
 
 export const brands = [
   { name: 'PAHAL', slug: 'pahal', category: 'Solar solutions', description: 'A solar solutions brand included in our trusted partner range for dependable project options.' },
@@ -49,5 +90,5 @@ export const galleryItems = [
   { title: 'Clean energy in focus', image: photos.panels },
   { title: 'Commercial solar landscape', image: photos.commercial },
   { title: 'Renewable energy at scale', image: photos.field },
-  { title: 'Solar panel detail', image: photos.closeup },
+  { title: 'Solar panel close-up', image: photos.closeup },
 ];
