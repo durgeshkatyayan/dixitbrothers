@@ -152,20 +152,35 @@ export default function HomePage() {
             <section className="bg-navy/[.035] py-8 sm:py-20 lg:py-4">
                 <div className="mx-auto w-[min(1160px,calc(100%-36px))]">
                     <SectionHeading eyebrow="Our brand partners" title="Trusted names. Thoughtful choices." text="Explore some of the solar brands we work with to find the right fit for your home or business." />
-                    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{brands.slice(0, 4).map((brand, index) => <BrandCard key={brand.slug} brand={brand} index={index} />)}</div>
+                    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{brands.slice(0, 4).map((brand, index) =>
+                        <BrandCard key={brand.slug} brand={brand} index={index} />)}</div>
                     <Reveal className="mt-8 flex justify-center"><Link to="/solar-brands" className="inline-flex items-center gap-2 rounded-lg border border-navy bg-navy px-5 py-3.5 text-sm font-bold text-white transition hover:border-solar hover:bg-solar">Explore all 13 brands <ArrowRight size={17} /></Link></Reveal></div>
             </section>
 
-            <section className="py-16 sm:py-20 lg:py-16">
-                <div className="mx-auto w-[min(1160px,calc(100%-36px))]">
-                    <SectionHeading eyebrow="What we do" title="Solar solutions, from first question to final connection." text="From an initial consultation to ongoing care, we bring the essential pieces of your solar journey together." /><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{services.slice(0, 4).map((service, index) => <ServiceCard key={service.title} service={service} index={index} />)}</div><Reveal className="mt-8 flex justify-center"><Link to="/services" className="inline-flex items-center gap-2 text-sm font-extrabold text-navy transition hover:gap-3 hover:text-solar">Explore all services <ArrowRight size={17} className="text-solar" /></Link></Reveal></div>
-            </section>
+            <section className="relative overflow-hidden bg-gradient-to-b from-white via-solar/[.05] to-white py-14 sm:py-20 lg:py-5">
+                <span aria-hidden className="absolute -left-24 top-24 h-72 w-72 rounded-full bg-solar/10 blur-3xl" />
+                <div className="relative mx-auto w-[min(1160px,calc(100%-36px))]">
+                    <SectionHeading eyebrow="What we do" title="Solar solutions, from first question to final connection." text="From an initial consultation to ongoing care, we bring the essential pieces of your solar journey together." />
+                    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{services.slice(0, 4).map((s, i) => 
+                        <ServiceCard key={s.title} service={s} index={i} />)}</div>
+                    <Reveal className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl bg-navy p-6 text-center text-white shadow-xl shadow-navy/20 sm:flex-row sm:text-left">
+                        <div className="flex items-center gap-3">
+                            <Sparkles className="shrink-0 text-yellow-400" size={26} />
+                            <p className="font-display text-lg font-bold leading-snug">Every rooftop can be a power plant. Start yours today.</p></div>
+                        <Link to="/services" className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-extrabold text-navy transition hover:gap-3 hover:bg-solar hover:text-white">Explore all services <ArrowRight size={17} /></Link>
+                    </Reveal>
+                </div>
+            </section>;
 
-            <section className="py-16 sm:py-20 lg:py-16">
+            <section className="py-8 sm:py-8">
                 <div className="mx-auto w-[min(1160px,calc(100%-36px))]">
                     <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-                        <SectionHeading eyebrow="A look at solar" title="A brighter view of what’s possible." text="Explore solar installation inspiration for homes and businesses." /><Link to="/gallery" className="mb-8 inline-flex shrink-0 items-center gap-2 text-sm font-extrabold text-navy transition hover:gap-3 hover:text-solar">View gallery <ArrowRight size={17} className="text-solar" /></Link></div>
-                    <ImageGallery limit={3} /><Reveal delay={0.24}><p className="mt-4 text-[10px] leading-5 text-navy/60">Illustrative royalty-free solar photography. Images are not presented as completed company projects.</p></Reveal></div>
+                        <SectionHeading eyebrow="A look at solar" title="A brighter view of what’s possible." text="Explore solar installation inspiration for homes and businesses." />
+                        <Link to="/gallery" className="mb-8 inline-flex shrink-0 items-center gap-2 text-sm font-extrabold text-navy transition hover:gap-3 hover:text-solar">View gallery 
+                        <ArrowRight size={17} className="text-solar" /></Link></div>
+                    <ImageGallery limit={3} />
+                    <Reveal delay={0.24}>
+                        <p className="mt-4 text-[10px] leading-5 text-navy/60">Illustrative royalty-free solar photography. Images are not presented as completed company projects.</p></Reveal></div>
             </section>
 
             <SolarCalculator />
