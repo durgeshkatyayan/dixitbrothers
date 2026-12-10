@@ -10,7 +10,10 @@ import { Counter, IconBox, Item, Reveal, Stagger } from './motionAbout.jsx';
 import { brandPath, brands, business, certCategories, certificates, faqs, stats, testimonials } from './aboutData.js';
 
 const wrap = 'mx-auto w-[min(1160px,calc(100%-36px))]';
-const Section = ({ alt, id, children }) => <section id={id} className={`py-16 sm:py-20 lg:py-24 ${alt ? 'bg-navy/[.035]' : ''}`}><div className={wrap}>{children}</div></section>;
+const Section = ({ alt, id, children }) => <section id={id}
+  className={`py-8 sm:py-20 lg:py-12 ${alt ? 'bg-navy/[.035]' : ''}`}>
+  <div className={wrap}>{children}</div>
+</section>;
 const Heading = (p) => <Reveal><SectionHeading {...p} /></Reveal>;
 const Eyebrow = ({ children }) => <span className="text-xs font-extrabold uppercase tracking-[.16em] text-solar">{children}</span>;
 const card = 'rounded-xl border border-navy/10 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg';
@@ -92,7 +95,8 @@ function Hero() {
 function Who() {
   return <Section><div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
     <Reveal className="relative">
-      <img src={photos.commercial} alt="Solar installation at a commercial property" loading="lazy" className="aspect-[4/5] w-full rounded-2xl object-cover" />
+      <img src={photos.commercial} alt="Solar installation at a commercial property" loading="lazy"
+        className="aspect-[5/5] w-full rounded-2xl object-cover" />
       <div className="absolute -bottom-5 left-4 rounded-xl  p-4 ">
         <BrandMark light />
       </div>
@@ -102,20 +106,32 @@ function Who() {
       <Item as="h2" className="mt-3 font-display text-3xl font-bold leading-tight text-navy sm:text-4xl">A trusted partner for your move to clean energy.</Item>
       <Item as="p" className="mt-4 text-sm leading-7 text-navy/70">Engineer Solar Vala provides residential and commercial solar solutions, from comparing products and system types to planning installation and after-sales care.</Item>
       <Item as="p" className="mt-3 text-sm leading-7 text-navy/70">We are committed to quality, customer satisfaction and clean energy. Our team is based in Bithoor, Uttar Pradesh, and we work with you to find a system that fits your property and budget.</Item>
-      <Item className="my-6 flex flex-wrap gap-2">{['Quality', 'Customer satisfaction', 'Clean energy'].map((t) => <span key={t} className="inline-flex items-center gap-2 rounded border border-navy/10 px-3 py-2 text-[11px] font-bold text-navy"><ShieldCheck size={15} className="text-solar" />{t}</span>)}</Item>
+      <Item className="my-6 flex flex-wrap gap-2">{['Quality', 'Customer satisfaction', 'Clean energy'].map((t) => <span key={t} className="inline-flex items-center gap-2 rounded border border-navy/10 px-3 py-2 text-[11px] font-bold text-navy">
+        <ShieldCheck size={15} className="text-solar" />{t}</span>)}</Item>
       <Item className="flex items-center gap-2 text-sm font-semibold text-navy">
         <MapPin size={17} className="text-solar" />Bithoor, Uttar Pradesh</Item>
     </Stagger></div></Section>;
 }
 
 function MissionVision() {
-  const items = [[Target, 'Our Mission', 'To make solar energy accessible, reliable and affordable for homes and businesses.', true], [Eye, 'Our Vision', 'To contribute to a cleaner and more sustainable future powered by clean energy.', false]];
-  return <Section alt><Stagger className="grid gap-5 lg:grid-cols-2">{items.map(([Icon, t, d, dark]) => <Item as="article" key={t} className={`rounded-2xl p-6 sm:p-8 ${dark ? 'bg-navy text-white' : 'border border-navy/10 bg-white text-navy'}`}>
-    <IconBox icon={Icon} size={24} className={`h-12 w-12 rounded-xl ${dark ? 'bg-solar/15' : 'bg-solar/10'} text-solar`} />
-    <h2 className="mt-5 font-display text-2xl font-bold">{t}</h2><p className={`mt-3 text-sm leading-7 ${dark ? 'text-white/75' : 'text-navy/70'}`}>{d}</p></Item>)}</Stagger></Section>;
+  const items = [[Target, 'Our Mission', 'To make solar energy accessible, reliable and affordable for homes and businesses.',
+    true], [Eye, 'Our Vision', 'To contribute to a cleaner and more sustainable future powered by clean energy.', false]];
+  return <Section alt>
+    <Stagger className="grid gap-5 lg:grid-cols-2">{items.map(([Icon, t, d, dark]) =>
+      <Item as="article" key={t}
+      className={`rounded-2xl p-4 sm:p-8 ${dark ? 'bg-navy text-white' : 'border border-navy/10 shadow-md shadow-slate-400 bg-white text-navy'}`}>
+        <IconBox icon={Icon} size={24} className={`h-12 w-12 rounded-xl ${dark ? 'bg-solar/15' : 'bg-solar/10'} text-solar`} />
+        <h2 className="mt-5 font-display text-2xl font-bold">{t}</h2>
+        <p className={`mt-3 text-sm leading-7 ${dark ? 'text-white/75' : 'text-navy/70'}`}>{d}</p></Item>)}</Stagger>
+  </Section>;
 }
 
-const CardGrid = ({ items, cols = 'lg:grid-cols-3' }) => <Stagger className={`grid gap-4 sm:grid-cols-2 ${cols}`}>{items.map(([Icon, t, d]) => <Item as="article" key={t} className={card}><IconBox icon={Icon} /><h3 className="mt-4 font-display text-base font-bold text-navy">{t}</h3><p className="mt-2 text-xs leading-6 text-navy/70">{d}</p></Item>)}</Stagger>;
+const CardGrid = ({ items, cols = 'lg:grid-cols-3' }) =>
+  <Stagger className={`grid gap-4 sm:grid-cols-2 ${cols}`}>{items.map(([Icon, t, d]) =>
+    <Item as="article" key={t} className={card}><IconBox icon={Icon} />
+      <h3 className="mt-4 font-display text-base font-bold text-navy">{t}</h3>
+      <p className="mt-2 text-xs leading-6 text-navy/70">{d}</p></Item>)}
+  </Stagger>;
 
 function Brands() {
   if (!brands.length) return null;
@@ -131,28 +147,28 @@ function Certificates() {
   useEffect(() => { if (!open) return; const k = (e) => e.key === 'Escape' && close(); window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [open]);
   return <Section>
     <Heading eyebrow="Certifications & documents" title="Registrations and credentials." text="Verified documents for your confidence." />
-    {certificates.length > 0 && 
-    <div className="mb-6 flex flex-wrap gap-2" role="tablist">{['All', ...certCategories].map((c) => <button key={c} role="tab" aria-selected={cat === c} onClick={() => setCat(c)} className={`rounded-full border px-4 py-2 text-xs font-bold transition ${cat === c ? 'border-navy bg-navy text-white' : 'border-navy/15 text-navy hover:border-solar'}`}>{c}</button>)}</div>}
+    {certificates.length > 0 &&
+      <div className="mb-6 flex flex-wrap gap-2" role="tablist">{['All', ...certCategories].map((c) => <button key={c} role="tab" aria-selected={cat === c} onClick={() => setCat(c)} className={`rounded-full border px-4 py-2 text-xs font-bold transition ${cat === c ? 'border-navy bg-navy text-white' : 'border-navy/15 text-navy hover:border-solar'}`}>{c}</button>)}</div>}
     <Stagger key={cat} gap={0.08} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {certificates.length === 0 ? certCategories.map((c) =>
-         <Item as="article" key={c} className="rounded-xl border border-dashed border-navy/25 bg-white p-5 text-center">
-        <IconBox icon={Award} className="mx-auto h-12 w-12 rounded-xl bg-solar/10 text-solar" /><h3 className="mt-4 font-display text-base font-bold text-navy">{c}</h3>
-        <p className="mt-2 text-xs leading-6 text-navy/60">Document coming soon. Ask our team for current details.</p>
-        {business.adminCertificatesPath && <Link to={business.adminCertificatesPath} className="mt-4 inline-flex items-center gap-2 text-xs font-extrabold text-solar"><Upload size={15} />Upload Certificate</Link>}</Item>)
-        : list.map((c) => 
-        <Item as="article" key={c.title}><button onClick={() => setOpen(c)} className={`${card} group w-full overflow-hidden p-0 text-left`} aria-label={`Preview ${c.title}`}>
-          <div className="aspect-[4/3] overflow-hidden bg-navy/[.035]">{c.image ? <img src={c.image} alt={c.title} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" /> : <FileText className="m-auto mt-16 text-navy/30" size={40} />}</div>
-          <div className="p-4"><h3 className="font-display text-sm font-bold text-navy">{c.title}</h3>{c.issuer && <p className="mt-1 text-xs text-navy/65">{c.issuer}</p>}{c.date && <p className="mt-1 flex items-center gap-1 text-[11px] text-navy/55"><Calendar size={12} />{c.date}</p>}</div></button></Item>)}
+        <Item as="article" key={c} className="rounded-xl border border-dashed border-navy/25 bg-white p-5 text-center">
+          <IconBox icon={Award} className="mx-auto h-12 w-12 rounded-xl bg-solar/10 text-solar" /><h3 className="mt-4 font-display text-base font-bold text-navy">{c}</h3>
+          <p className="mt-2 text-xs leading-6 text-navy/60">Document coming soon. Ask our team for current details.</p>
+          {business.adminCertificatesPath && <Link to={business.adminCertificatesPath} className="mt-4 inline-flex items-center gap-2 text-xs font-extrabold text-solar"><Upload size={15} />Upload Certificate</Link>}</Item>)
+        : list.map((c) =>
+          <Item as="article" key={c.title}><button onClick={() => setOpen(c)} className={`${card} group w-full overflow-hidden p-0 text-left`} aria-label={`Preview ${c.title}`}>
+            <div className="aspect-[4/3] overflow-hidden bg-navy/[.035]">{c.image ? <img src={c.image} alt={c.title} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" /> : <FileText className="m-auto mt-16 text-navy/30" size={40} />}</div>
+            <div className="p-4"><h3 className="font-display text-sm font-bold text-navy">{c.title}</h3>{c.issuer && <p className="mt-1 text-xs text-navy/65">{c.issuer}</p>}{c.date && <p className="mt-1 flex items-center gap-1 text-[11px] text-navy/55"><Calendar size={12} />{c.date}</p>}</div></button></Item>)}
     </Stagger>
-    <AnimatePresence>{open && 
+    <AnimatePresence>{open &&
       <motion.div className="fixed inset-0 z-50 grid place-items-center bg-navy/80 p-4" role="dialog" aria-modal="true" aria-label={open.title} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={close}>
-      <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 20, opacity: 0 }} transition={{ duration: 0.3, ease: 'easeOut' }} className="relative max-h-[90vh] w-full max-w-3xl overflow-auto rounded-2xl bg-white p-4" onClick={(e) => e.stopPropagation()}>
-        <button autoFocus onClick={close} aria-label="Close preview" className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-navy text-white"><X size={18} /></button>
-        {open.image && <img src={open.image} alt={open.title} className="mx-auto max-h-[70vh] rounded-lg object-contain" />}
-        <h3 className="mt-3 font-display text-lg font-bold text-navy">{open.title}</h3>
-        <p className="text-xs text-navy/65">{[open.issuer, open.date].filter(Boolean).join(' · ')}</p>
-        {open.file && <a href={open.file} download className={`${btnDark} mt-3`}><Download size={16} />Download</a>}
-      </motion.div></motion.div>}</AnimatePresence></Section>;
+        <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 20, opacity: 0 }} transition={{ duration: 0.3, ease: 'easeOut' }} className="relative max-h-[90vh] w-full max-w-3xl overflow-auto rounded-2xl bg-white p-4" onClick={(e) => e.stopPropagation()}>
+          <button autoFocus onClick={close} aria-label="Close preview" className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-navy text-white"><X size={18} /></button>
+          {open.image && <img src={open.image} alt={open.title} className="mx-auto max-h-[70vh] rounded-lg object-contain" />}
+          <h3 className="mt-3 font-display text-lg font-bold text-navy">{open.title}</h3>
+          <p className="text-xs text-navy/65">{[open.issuer, open.date].filter(Boolean).join(' · ')}</p>
+          {open.file && <a href={open.file} download className={`${btnDark} mt-3`}><Download size={16} />Download</a>}
+        </motion.div></motion.div>}</AnimatePresence></Section>;
 }
 
 function Process() {
@@ -212,17 +228,19 @@ export default function AboutPage() {
   return <PageShell>
     <MotionConfig reducedMotion="user">
       <main>
-    <Hero />
-    <Who />
-    <MissionVision />
-    <Section>
-      <Heading eyebrow="Our services" title="Solar solutions for every need." /><CardGrid items={services} /></Section>
-    <Brands />
-    <Certificates /><Process />
-    <Section>
-      <Heading eyebrow="Why choose us" title="Why Choose Engineer Solar Vala?" /><CardGrid items={why} /></Section>
-    <Achievements />
-    <Testimonials /><FAQ />
-    <Office /><FinalCTA />
-  </main></MotionConfig></PageShell>;
+        <Hero />
+        <Who />
+        <MissionVision />
+        <Section>
+          <Heading eyebrow="Our services" title="Solar solutions for every need." />
+          <CardGrid items={services} />
+        </Section>
+        <Brands />
+        <Certificates /><Process />
+        <Section>
+          <Heading eyebrow="Why choose us" title="Why Choose Engineer Solar Vala?" /><CardGrid items={why} /></Section>
+        <Achievements />
+        <Testimonials /><FAQ />
+        <Office /><FinalCTA />
+      </main></MotionConfig></PageShell>;
 }
