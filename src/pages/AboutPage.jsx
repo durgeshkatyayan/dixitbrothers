@@ -113,18 +113,79 @@ function Who() {
     </Stagger></div></Section>;
 }
 
+
+
 function MissionVision() {
-  const items = [[Target, 'Our Mission', 'To make solar energy accessible, reliable and affordable for homes and businesses.',
-    true], [Eye, 'Our Vision', 'To contribute to a cleaner and more sustainable future powered by clean energy.', false]];
-  return <Section alt>
-    <Stagger className="grid gap-5 lg:grid-cols-2">{items.map(([Icon, t, d, dark]) =>
-      <Item as="article" key={t}
-      className={`rounded-2xl p-4 sm:p-8 ${dark ? 'bg-navy text-white' : 'border border-navy/10 shadow-md shadow-slate-400 bg-white text-navy'}`}>
-        <IconBox icon={Icon} size={24} className={`h-12 w-12 rounded-xl ${dark ? 'bg-solar/15' : 'bg-solar/10'} text-solar`} />
-        <h2 className="mt-5 font-display text-2xl font-bold">{t}</h2>
-        <p className={`mt-3 text-sm leading-7 ${dark ? 'text-white/75' : 'text-navy/70'}`}>{d}</p></Item>)}</Stagger>
-  </Section>;
+  const items = [
+    {
+      Icon: Target,
+      title: 'Our Mission',
+      image: '/images/solar-mission.webp',
+      description:
+        'At Engineer Solar Vala, our mission is to make clean and renewable solar energy accessible, affordable, and reliable for every home and business. We help customers reduce electricity expenses through quality solar panels, expert installation, and dependable support.',
+      dark: true,
+    },
+    {
+      Icon: Eye,
+      title: 'Our Vision',
+      image: '/images/solar-vision.webp',
+      description:
+        'Our vision is to build a brighter and greener future powered by renewable energy. Engineer Solar Vala aims to promote sustainable living, energy independence, advanced solar technology, and long-term customer satisfaction.',
+      dark: false,
+    },
+  ];
+
+  return (
+    <Section alt>
+      <Stagger className="grid gap-6 lg:grid-cols-2">
+        {items.map(({ Icon, title, image, description, dark }) => (
+          <Item
+            as="article"
+            key={title}
+            className={`group overflow-hidden rounded-2xl p-4 sm:p-7 transition-all duration-500 hover:-translate-y-2 ${
+              dark
+                ? 'bg-navy text-white shadow-xl shadow-navy/25'
+                : 'border border-navy/10 bg-white text-navy shadow-xl shadow-slate-400/30'
+            }`}
+          >
+            {/* Solar Image */}
+            <div className="overflow-hidden rounded-xl shadow-lg shadow-black/20">
+              <img
+                src={image}
+                alt={`${title} - Engineer Solar Vala`}
+                loading="lazy"
+                className="h-52 w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:h-64"
+              />
+            </div>
+
+            {/* Icon */}
+            <IconBox
+              icon={Icon}
+              size={24}
+              className={`mt-5 h-12 w-12 rounded-xl ${
+                dark ? 'bg-solar/15' : 'bg-solar/10'
+              } text-solar`}
+            />
+
+            {/* Content */}
+            <h2 className="mt-5 font-display text-2xl font-bold">
+              {title}
+            </h2>
+
+            <p
+              className={`mt-3 text-sm leading-7 ${
+                dark ? 'text-white/75' : 'text-navy/70'
+              }`}
+            >
+              {description}
+            </p>
+          </Item>
+        ))}
+      </Stagger>
+    </Section>
+  );
 }
+
 
 const CardGrid = ({ items, cols = 'lg:grid-cols-3' }) =>
   <Stagger className={`grid gap-4 sm:grid-cols-2 ${cols}`}>{items.map(([Icon, t, d]) =>
@@ -133,11 +194,28 @@ const CardGrid = ({ items, cols = 'lg:grid-cols-3' }) =>
       <p className="mt-2 text-xs leading-6 text-navy/70">{d}</p></Item>)}
   </Stagger>;
 
+function BrandLogo({ brand }) {
+  const [failed, setFailed] = useState(false);
+  if (!brand.logo || failed)
+     return <span className="px-2 text-center font-display text-base font-bold text-navy">{brand.name}</span>;
+  return <img src={brand.logo} alt={brand.name} width="160" height="64" loading="lazy" decoding="async" onError={() => setFailed(true)}
+    className="h-14 w-full max-w-[150px] object-contain transition duration-300 group-hover:scale-110 motion-reduce:transform-none" />;
+}
+
 function Brands() {
   if (!brands.length) return null;
-  return <Section alt><Heading eyebrow="Brand partners" title="Solar brands we work with." text="Select a brand to see its details." />
-    <Stagger gap={0.08} className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">{brands.map((b) => <Item key={b.slug ?? b.name}><Link to={brandPath(b)} aria-label={`View ${b.name}`} className={`${card} grid h-32 place-items-center`}>
-      {b.logo ? <img src={b.logo} alt={b.name} loading="lazy" className="max-h-16 max-w-[80%] object-contain" /> : <span className="font-display font-bold text-navy">{b.name}</span>}</Link></Item>)}</Stagger></Section>;
+  return <Section alt>
+    <Heading eyebrow="Brand partners" title="Solar brands we work with." text="Select a brand to see its details." />
+    <Stagger gap={0.08} className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
+      {brands.map((b) => <Item key={b.slug ?? b.name} className="h-full">
+        <Link to={brandPath(b)} aria-label={`View ${b.name}`}
+          className="group relative flex h-36 flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border border-navy/10 bg-white p-4 shadow-lg shadow-navy/10 transition duration-300 hover:-translate-y-1.5 hover:border-solar/40 hover:shadow-2xl hover:shadow-solar/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-solar motion-reduce:transform-none sm:h-40">
+          <span aria-hidden className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-solar to-solar/30 transition duration-500 group-hover:scale-x-100" />
+          <BrandLogo brand={b} />
+        </Link>
+      </Item>)}
+    </Stagger>
+  </Section>;
 }
 
 function Certificates() {
@@ -242,5 +320,7 @@ export default function AboutPage() {
         <Achievements />
         <Testimonials /><FAQ />
         <Office /><FinalCTA />
-      </main></MotionConfig></PageShell>;
+      </main>
+    </MotionConfig>
+  </PageShell>;
 }

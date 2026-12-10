@@ -59,18 +59,18 @@ export function calculateSolarEstimate(capacity, costPerKw) {
 
 export const brands = [
   { name: 'PAHAL', slug: 'pahal', category: 'Solar solutions', description: 'A solar solutions brand included in our trusted partner range for dependable project options.' },
-  { name: 'POLYCAB', slug: 'polycab', category: 'Solar cables & systems', description: 'Electrical and solar system components for dependable connections across an installation.' },
+  { name: 'POLYCAB', slug: 'polycab', logo: '/images/poly.jpg', category: 'Solar cables & systems', description: 'Electrical and solar system components for dependable connections across an installation.' },
   { name: 'ELECTROWER', slug: 'electrower', category: 'Solar solutions', description: 'Solar products for customers looking for practical, thoughtfully matched system options.' },
   { name: 'LOOM SOLAR', slug: 'loom-solar', category: 'Solar panels & systems', description: 'Solar panel and system options suited to a range of residential and business requirements.' },
-  { name: 'GUARD', slug: 'guard', category: 'Solar solutions', description: 'A product choice in our solar brand portfolio, selected according to project needs.' },
+  { name: 'V-GUARD', slug: 'guard', logo: '/images/vg.jpg', category: 'Solar solutions', description: 'A product choice in our solar brand portfolio, selected according to project needs.' },
   { name: 'ADANI', slug: 'adani', category: 'Solar modules', description: 'Solar module options for installations designed around your available space and energy needs.' },
-  { name: 'LUMINOUS', slug: 'luminous', category: 'Inverters & batteries', description: 'Power backup and solar system options for homes and commercial applications.' },
+  { name: 'LUMINOUS', slug: 'luminous', logo: '/images/lumi.jpg', category: 'Inverters & batteries', description: 'Power backup and solar system options for homes and commercial applications.' },
   { name: 'WAAREE', slug: 'waaree', category: 'Solar modules', description: 'Solar module solutions for rooftop projects, planned to suit site and system requirements.' },
-  { name: 'EXIDE', slug: 'exide', category: 'Batteries & storage', description: 'Energy storage choices to support solar systems where backup is part of the design.' },
+  { name: 'EXIDE', slug: 'exide', logo: '/images/exide.jpg', category: 'Batteries & storage', description: 'Energy storage choices to support solar systems where backup is part of the design.' },
   { name: 'JAKSON', slug: 'jakson', category: 'Solar solutions', description: 'Solar energy products and solutions for a variety of installation requirements.' },
   { name: 'MICROTEK', slug: 'microtek', category: 'Inverters & power backup', description: 'Inverter and power management options that can be assessed for your solar project.' },
   { name: 'UTL SOLAR', slug: 'utl-solar', category: 'Solar systems', description: 'Solar product options for homes and businesses, selected with system compatibility in mind.' },
-  { name: 'TATA', slug: 'tata', category: 'Solar modules', description: 'Solar solutions from a recognized brand, matched to your rooftop and energy goals.' },
+  { name: 'TATA', slug: 'tata', logo: '/images/tata-solar-47edcd3d9469-768.webp', category: 'Solar modules', description: 'Solar solutions from a recognized brand, matched to your rooftop and energy goals.' },
 ];
 
 export const services = [
