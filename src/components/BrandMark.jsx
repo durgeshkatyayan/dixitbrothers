@@ -9,7 +9,7 @@ export default function BrandMark({ light = false }) {
       {!logoFailed ? (
         <img
           src="/images/smart.jpeg"
-          alt="Smart Engineer Solar Wala logo"
+          alt="Engineer Solar Vala logo"
           onError={() => setLogoFailed(true)}
           className="md:h-48 md:w-48 w-32 h-32 object-contain "
         />

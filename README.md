@@ -18,7 +18,7 @@ A frontend-only solar company website built with React, Vite, Tailwind CSS, Reac
 
 ## Company assets
 
-The official logo is `public/images/smart.jpeg`, used in the navbar, footer, About section, contact popup, and favicon. Add the advertisement poster as `public/images/company-poster.jpg` if needed. Replace remote sample photography with approved company/royalty-free images as needed. Gallery sample images are illustrative and are not represented as completed company projects.
+An optimized logo copy is available at `public/images/smart.jpeg` for the footer, About section, contact popup, loader, and favicon. The original `smart.jpeg` remains the source image and is still used in the navbar and print estimates. Add the advertisement poster as `public/images/company-poster.jpg` if needed. Replace remote sample photography with approved company/royalty-free images as needed. Gallery sample images are illustrative and are not represented as completed company projects.
 
 ## Routes
 
@@ -29,3 +29,5 @@ The official logo is `public/images/smart.jpeg`, used in the navbar, footer, Abo
 - `/services` Services
 - `/gallery` Gallery
 - `/contact` Contact
+
+Netlify serves the Vite production build from `dist`. The `public/_redirects` SPA fallback keeps these routes available when opened directly or refreshed.

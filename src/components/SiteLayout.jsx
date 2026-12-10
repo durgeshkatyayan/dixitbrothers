@@ -17,6 +17,7 @@ const navigation = [
 
 export function Header() {
     const [menuOpen, setMenuOpen] = useState(false);
+    const [logoFailed, setLogoFailed] = useState(false);
     const location = useLocation();
 
     return (

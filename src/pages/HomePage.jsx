@@ -47,7 +47,7 @@ export default function HomePage() {
     return <PageShell>
         <main className="print:hidden">
             <section className="relative flex min-h-[600px] items-center overflow-hidden bg-navy text-white lg:min-h-[650px]">
-                <div className="absolute inset-0"><img src={photos.hero} alt="Solar panels in a clean energy landscape" className="h-full w-full object-cover object-center opacity-30" /></div>
+                <div className="absolute inset-0"><img src={photos.hero} alt="Solar panels in a clean energy landscape" fetchPriority="high" className="h-full w-full object-cover object-center opacity-30" /></div>
                 <div className="absolute inset-0 bg-gradient-to-r from-navy/95 via-navy/85 to-navy/60" />
 
                 <div className="relative z-10 mx-auto grid w-[min(1160px,calc(100%-36px))] items-center gap-10 py-14 sm:py-16 lg:grid-cols-[1.09fr_.97fr] lg:gap-16">
@@ -69,7 +69,7 @@ export default function HomePage() {
 
                     <motion.div initial={reduceMotion ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65, delay: 0.2, ease: 'easeOut' }} className="relative mx-auto w-full max-w-lg pb-7 pr-3 lg:justify-self-end">
                         <div className="relative h-[300px] overflow-hidden rounded-2xl border-[6px] border-white/15 shadow-2xl sm:h-[370px] lg:h-[420px] lg:rounded-tr-[5rem]">
-                            <img src='../images/homeroof.jpg' alt="Solar panels installed on a home rooftop" className="h-full w-full object-cover" />
+                            <img src="/images/homeroof.jpg" alt="Solar panels installed on a home rooftop" fetchPriority="high" className="h-full w-full object-cover" />
                             <span className="absolute bottom-4 left-4 inline-flex items-center gap-3 rounded-md bg-white px-3 py-2.5 text-[11px] font-bold text-navy"><span className="h-2 w-2 rounded-full bg-solar" />Clean energy, built around you</span></div>
                         <div className="absolute -bottom-1 right-0 flex min-w-[230px] items-center gap-3 rounded-xl bg-white p-3.5 text-navy shadow-xl sm:p-4">
                             <span className="grid h-10 w-10 place-items-center rounded-lg bg-yellow/10 text-yellow-400">

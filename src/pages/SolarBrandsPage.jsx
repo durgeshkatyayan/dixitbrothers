@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { brands, photos } from '../data.js';
 import { BrandCard, PageHero } from '../components/ContentUI.jsx';
 import { PageShell } from '../components/SiteLayout.jsx';
+import NotFoundPage from './NotFoundPage.jsx';
 
 export function SolarBrandsPage() {
   return <PageShell><main>
@@ -19,7 +20,7 @@ export function BrandDetailPage() {
   const { slug } = useParams();
   const brand = brands.find((item) => item.slug === slug);
 
-  if (!brand) return <PageShell><main className="mx-auto flex min-h-[60vh] w-[min(1160px,calc(100%-36px))] flex-col items-start justify-center py-16"><span className="text-xs font-extrabold uppercase tracking-[.16em] text-solar">Brand not found</span><h1 className="my-4 font-display text-4xl font-bold text-navy sm:text-6xl">We couldn’t find that brand.</h1><Link to="/solar-brands" className="rounded-lg bg-solar px-5 py-3 text-sm font-bold text-white">Back to all brands</Link></main></PageShell>;
+  if (!brand) return <NotFoundPage />;
 
   return <PageShell><main>
     <div className="mx-auto flex w-[min(1160px,calc(100%-36px))] items-center gap-2 pt-6 text-xs text-navy/60"><Link to="/" className="hover:text-solar">Home</Link><ChevronRight size={15} className="text-solar" /><Link to="/solar-brands" className="hover:text-solar">Solar Brands</Link><ChevronRight size={15} className="text-solar" /><span className="font-bold text-navy">{brand.name}</span></div>
