@@ -3,8 +3,8 @@ import { brands, contactInfo } from '../data.js';
 export { brands };
 export const brandPath = (brand) => `/solar-brands/${brand.slug ?? brand.id}`;
 export const business = {
-  name: 'Engineer Solar Vala',
-  address: 'Bithoor, Uttar Pradesh, India',
+  name: 'Smart Engineer Solar Wala',
+  address: 'Bithoor,Kanpur Nagar, Uttar Pradesh, India',
   phone: contactInfo.phoneNumber,
   email: contactInfo.email ?? '',
   mapEmbedUrl: '',

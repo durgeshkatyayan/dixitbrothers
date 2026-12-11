@@ -17,7 +17,7 @@ const Section = ({ alt, id, children }) => <section id={id}
 const Heading = (p) => <Reveal><SectionHeading {...p} /></Reveal>;
 const Eyebrow = ({ children }) => <span className="text-xs font-extrabold uppercase tracking-[.16em] text-solar">{children}</span>;
 const card = 'rounded-xl border border-navy/10 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg';
-const btnDark = 'inline-flex items-center gap-2 rounded-lg bg-navy px-5 py-3.5 text-sm font-bold text-white transition hover:bg-solar';
+const btnDark = 'inline-flex items-center gap-2 rounded-lg bg-navy px-2 py-1 text-sm font-bold text-white transition hover:bg-solar';
 const btnLight = 'inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3.5 text-sm font-bold text-navy transition hover:bg-solar hover:text-white';
 const tel = business.phone && `tel:${business.phone.replace(/[^+\d]/g, '')}`;
 const heroImg = photos.residential ?? photos.commercial;
@@ -142,11 +142,10 @@ function MissionVision() {
           <Item
             as="article"
             key={title}
-            className={`group overflow-hidden rounded-2xl p-4 sm:p-7 transition-all duration-500 hover:-translate-y-2 ${
-              dark
-                ? 'bg-navy text-white shadow-xl shadow-navy/25'
-                : 'border border-navy/10 bg-white text-navy shadow-xl shadow-slate-400/30'
-            }`}
+            className={`group overflow-hidden rounded-2xl p-4 sm:p-7 transition-all duration-500 hover:-translate-y-2 ${dark
+              ? 'bg-navy text-white shadow-xl shadow-navy/25'
+              : 'border border-navy/10 bg-white text-navy shadow-xl shadow-slate-400/30'
+              }`}
           >
             {/* Solar Image */}
             <div className="overflow-hidden rounded-xl shadow-lg shadow-black/20">
@@ -162,9 +161,8 @@ function MissionVision() {
             <IconBox
               icon={Icon}
               size={24}
-              className={`mt-5 h-12 w-12 rounded-xl ${
-                dark ? 'bg-solar/15' : 'bg-solar/10'
-              } text-solar`}
+              className={`mt-5 h-12 w-12 rounded-xl ${dark ? 'bg-solar/15' : 'bg-solar/10'
+                } text-solar`}
             />
 
             {/* Content */}
@@ -173,9 +171,8 @@ function MissionVision() {
             </h2>
 
             <p
-              className={`mt-3 text-sm leading-7 ${
-                dark ? 'text-white/75' : 'text-navy/70'
-              }`}
+              className={`mt-3 text-sm leading-7 ${dark ? 'text-white/75' : 'text-navy/70'
+                }`}
             >
               {description}
             </p>
@@ -197,7 +194,7 @@ const CardGrid = ({ items, cols = 'lg:grid-cols-3' }) =>
 function BrandLogo({ brand }) {
   const [failed, setFailed] = useState(false);
   if (!brand.logo || failed)
-     return <span className="px-2 text-center font-display text-base font-bold text-navy">{brand.name}</span>;
+    return <span className="px-2 text-center font-display text-base font-bold text-navy">{brand.name}</span>;
   return <img src={brand.logo} alt={brand.name} width="160" height="64" loading="lazy" decoding="async" onError={() => setFailed(true)}
     className="h-14 w-full max-w-[150px] object-contain transition duration-300 group-hover:scale-110 motion-reduce:transform-none" />;
 }
@@ -209,7 +206,7 @@ function Brands() {
     <Stagger gap={0.08} className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
       {brands.map((b) => <Item key={b.slug ?? b.name} className="h-full">
         <Link to={brandPath(b)} aria-label={`View ${b.name}`}
-          className="group relative flex h-36 flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border border-navy/10 bg-white p-4 shadow-lg shadow-navy/10 transition duration-300 hover:-translate-y-1.5 hover:border-solar/40 hover:shadow-2xl hover:shadow-solar/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-solar motion-reduce:transform-none sm:h-40">
+          className="group relative flex h-34 flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border border-navy/10 bg-white p-4  shadow-lg shadow-navy/10 transition duration-300 hover:-translate-y-1.5 hover:border-solar/40 hover:shadow-2xl hover:shadow-solar/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-solar motion-reduce:transform-none sm:h-40">
           <span aria-hidden className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-solar to-solar/30 transition duration-500 group-hover:scale-x-100" />
           <BrandLogo brand={b} />
         </Link>
@@ -279,27 +276,204 @@ function Testimonials() {
 
 function FAQ() {
   const [open, setOpen] = useState(0);
-  return <Section alt><Heading eyebrow="FAQ" title="Questions, answered." /><Stagger gap={0.08} className="mx-auto max-w-3xl space-y-3">{faqs.map(([q, a], i) => {
-    const on = open === i; return <Item key={q} className="rounded-xl border border-navy/10 bg-white">
-      <h3><button id={`faq-b${i}`} aria-expanded={on} aria-controls={`faq-p${i}`} onClick={() => setOpen(on ? -1 : i)} className="flex w-full items-center justify-between gap-4 p-4 text-left text-sm font-bold text-navy"><span>{q}</span>{on ? <Minus size={18} className="shrink-0 text-solar" /> : <Plus size={18} className="shrink-0 text-solar" />}</button></h3>
-      <AnimatePresence initial={false}>{on && <motion.div id={`faq-p${i}`} role="region" aria-labelledby={`faq-b${i}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: 'easeOut' }} className="overflow-hidden"><p className="px-4 pb-4 text-xs leading-6 text-navy/70">{a}</p></motion.div>}</AnimatePresence></Item>;
-  })}</Stagger></Section>;
+  return (
+    <Section alt>
+      <Heading eyebrow="FAQ" title="Questions, answered." />
+      <Stagger gap={0.08} className="mx-auto max-w-3xl space-y-3 px-1 sm:space-y-4 sm:px-0">
+        {faqs.map(([q, a], i) => {
+          const on = open === i;
+          return (
+            <Item
+              key={q}
+              className={`relative overflow-hidden rounded-2xl border bg-white transition-all duration-300 ${on
+                ? 'border-solar/40 shadow-[0_8px_30px_-12px_rgba(245,158,11,0.35)]'
+                : 'border-navy/10 shadow-sm active:scale-[0.99]'
+                }`}
+            >
+              {/* Accent bar */}
+              <span
+                aria-hidden="true"
+                className={`absolute inset-y-0 left-0 w-1 bg-solar transition-opacity duration-300 ${on ? 'opacity-100' : 'opacity-0'
+                  }`}
+              />
+
+              <h3>
+                <button
+                  id={`faq-b${i}`}
+                  aria-expanded={on}
+                  aria-controls={`faq-p${i}`}
+                  onClick={() => setOpen(on ? -1 : i)}
+                  className="flex min-h-[64px] w-full items-center gap-3 py-4 pl-4 pr-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-solar/60 focus-visible:ring-inset sm:gap-4 sm:px-6"
+                >
+                  {/* Number badge */}
+                  <span
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-extrabold transition-colors duration-300 ${on ? 'bg-solar text-white' : 'bg-navy/5 text-navy/60'
+                      }`}
+                  >
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+
+                  <span
+                    className={`flex-1 text-[15px] font-bold leading-snug transition-colors sm:text-base ${on ? 'text-navy' : 'text-navy/90'
+                      }`}
+                  >
+                    {q}
+                  </span>
+
+                  {/* Icon button */}
+                  <span
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${on ? 'rotate-180 bg-solar/15 text-solar' : 'rotate-0 bg-navy/5 text-navy/60'
+                      }`}
+                  >
+                    {on ? <Minus size={18} /> : <Plus size={18} />}
+                  </span>
+                </button>
+              </h3>
+
+              <AnimatePresence initial={false}>
+                {on && (
+                  <motion.div
+                    id={`faq-p${i}`}
+                    role="region"
+                    aria-labelledby={`faq-b${i}`}
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.35, ease: 'easeOut' }}
+                    className="overflow-hidden"
+                  >
+                    <div className="mx-4 border-t border-dashed border-navy/10 pb-5 pt-4 sm:mx-6 sm:pl-12">
+                      <p className="text-sm leading-7 text-navy/70 sm:text-[15px]">{a}</p>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </Item>
+          );
+        })}
+      </Stagger>
+    </Section>
+  );
 }
 
 function Office() {
   const dir = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${business.name} ${business.address}`)}`;
-  const rows = [[MapPin, business.address], business.phone && [Phone, business.phone, tel], business.email && [Mail, business.email, `mailto:${business.email}`]].filter(Boolean);
-  return <Section><Heading eyebrow="Visit our office" title={business.name} />
-    <div className="grid gap-6 lg:grid-cols-2"><Stagger className="rounded-2xl border border-navy/10 bg-white p-6">{rows.map(([Icon, text, href]) => <Item key={text} className="flex items-start gap-3 py-2 text-sm text-navy"><Icon size={18} className="mt-0.5 shrink-0 text-solar" />{href ? <a href={href} className="hover:text-solar">{text}</a> : text}</Item>)}
-      <Item className="mt-4 flex flex-wrap gap-3">{tel && <a href={tel} className={btnDark}><Phone size={16} />Call Now</a>}<a href={dir} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-navy/15 px-5 py-3.5 text-sm font-bold text-navy hover:border-solar"><Compass size={16} />Get Directions</a></Item></Stagger>
-      <Reveal className="min-h-[280px] overflow-hidden rounded-2xl bg-navy/[.035]">{business.mapEmbedUrl ? <iframe title="Engineer Solar Vala office location" src={business.mapEmbedUrl} loading="lazy" className="h-full min-h-[280px] w-full border-0" /> : <div className="grid h-full min-h-[280px] place-items-center p-6 text-center text-xs text-navy/60">Map available once the exact office location is added.</div>}</Reveal></div></Section>;
+  const rows = [
+    [MapPin, 'Address', business.address, dir],
+    business.phone && [Phone, 'Phone', business.phone, tel],
+    business.email && [Mail, 'Email', business.email, `mailto:${business.email}`],
+  ].filter(Boolean);
+
+  return (
+    <Section>
+      <Heading eyebrow="Visit our office" title={business.name} />
+      <div className="grid gap-5 sm:gap-6 lg:grid-cols-2">
+        {/* Info card */}
+        <Stagger className="relative overflow-hidden rounded-3xl border border-navy/10 bg-gradient-to-br from-white via-white to-solar/[0.07] p-1 shadow-[0_20px_50px_-20px_rgba(15,23,42,0.25),0_4px_12px_-4px_rgba(15,23,42,0.08)] sm:p-7">
+          {/* Decorative glow */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-solar/20 blur-3xl"
+          />
+
+          <div className="relative space-y-2">
+            {rows.map(([Icon, label, text, href]) => (
+              <Item key={text}>
+                <a
+                  href={href}
+                  target={href === dir ? '_blank' : undefined}
+                  rel={href === dir ? 'noreferrer' : undefined}
+                  className="group flex items-center gap-3.5 pb-1 rounded-2xl border border-navy/[0.07] bg-white/80 p-3.5 shadow-sm backdrop-blur transition-all duration-300 hover:border-solar/40 hover:shadow-[0_10px_25px_-12px_rgba(245,158,11,0.45)] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-solar/60"
+                >
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-solar/15 text-solar transition-colors duration-300 group-hover:bg-solar group-hover:text-white">
+                    <Icon size={20} />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[11px] font-bold uppercase tracking-wider text-navy/45">
+                      {label}
+                    </span>
+                    <span className="block break-words text-sm font-semibold leading-snug text-navy">
+                      {text}
+                    </span>
+                  </span>
+                  <ChevronRight
+                    size={18}
+                    className="shrink-0 text-navy/30 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-solar"
+                  />
+                </a>
+              </Item>
+            ))}
+          </div>
+
+          <Item className="relative mt-3 sm:mt-5 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+            {tel && (
+              <a
+                href={tel}
+                className={`${btnDark} justify-center shadow-[0_10px_25px_-10px_rgba(15,23,42,0.5)] active:scale-[0.97]`}
+              >
+                <Phone size={16} />
+                Call Now
+              </a>
+            )}
+            <a
+              href={dir}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-navy/15 bg-white px-2 py-1 text-sm font-bold text-navy shadow-sm transition-all duration-300 hover:border-solar hover:shadow-[0_10px_25px_-12px_rgba(245,158,11,0.5)] active:scale-[0.97]"
+            >
+              <Compass size={16} />
+              Get Directions
+            </a>
+          </Item>
+        </Stagger>
+
+        {/* Map card */}
+        <Reveal className="relative min-h-[300px] overflow-hidden rounded-3xl border border-navy/10 bg-navy/[.035] shadow-[0_20px_50px_-20px_rgba(15,23,42,0.3),0_4px_12px_-4px_rgba(15,23,42,0.08)] sm:min-h-[340px]">
+          {business.mapEmbedUrl ? (
+            <>
+              <iframe
+                title="Smart Engineer Solar Wala Bithoor Kanpur Nagar"
+                src={business.mapEmbedUrl}
+                loading="lazy"
+                className="absolute inset-0 h-full w-full border-0"
+              />
+              {/* Floating chip */}
+              <a
+                href={dir}
+                target="_blank"
+                rel="noreferrer"
+                className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2.5 text-xs font-bold text-navy shadow-[0_8px_20px_-6px_rgba(15,23,42,0.4)] backdrop-blur transition-all duration-300 hover:text-solar active:scale-95"
+              >
+                <MapPin size={14} className="text-solar" />
+                Open in Maps
+              </a>
+            </>
+          ) : (
+            <div className="grid h-full min-h-[300px] place-items-center p-6 text-center">
+              <div className="flex flex-col items-center gap-3">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-solar/15 text-solar">
+                  <MapPin size={22} />
+                </span>
+                <p className="max-w-[220px] text-xs leading-5 text-navy/60">
+                  Map available once the exact office location is added.
+                </p>
+              </div>
+            </div>
+          )}
+        </Reveal>
+      </div>
+    </Section>
+  );
 }
 
 function FinalCTA() {
-  return <section className="pb-16 sm:pb-20"><div className={wrap}><Reveal className="relative overflow-hidden rounded-2xl bg-navy px-6 py-10 text-white sm:px-10 sm:py-12">
-    <Sun size={150} strokeWidth={0.7} aria-hidden className="absolute -right-5 top-1/2 -translate-y-1/2 text-solar/15" />
-    <div className="relative z-10 max-w-2xl"><h2 className="font-display text-3xl font-bold leading-tight sm:text-4xl">Ready to Switch to Solar Energy?</h2><p className="mt-3 text-sm leading-7 text-white/75">Let’s find the right solar solution for your home or business.</p>
-      <div className="mt-5 flex flex-wrap gap-3">{tel ? <a href={tel} className={btnLight}><Phone size={16} />Call Us Today</a> : <Link to="/contact" className={btnLight}><Phone size={16} />Call Us Today</Link>}<Link to="/solutions" className="inline-flex items-center gap-2 rounded-lg border border-white/30 px-5 py-3.5 text-sm font-bold hover:bg-solar">Explore Solar Solutions <ArrowRight size={17} /></Link></div></div></Reveal></div></section>;
+  return <section className="pb-8 sm:pb-12"><div className={wrap}>
+    <Reveal className="relative overflow-hidden rounded-2xl bg-navy px-6 py-10 text-white sm:px-10">
+      <Sun size={150} strokeWidth={0.7} aria-hidden className="absolute -right-5 top-1/2 -translate-y-1/2 text-solar/15" />
+      <div className="relative z-10 max-w-2xl"><h2 className="font-display text-3xl font-bold leading-tight sm:text-4xl">Ready to Switch to Solar Energy?</h2><p className="mt-3 text-sm leading-7 text-white/75">Let’s find the right solar solution for your home or business.</p>
+        <div className="mt-5 flex flex-wrap gap-3">{tel ? <a href={tel} className={btnLight}>
+          <Phone size={16} />Call Us Today</a> :
+          <Link to="/contact" className={btnLight}><Phone size={16} />Call Us Today</Link>}<Link to="/solutions" className="inline-flex items-center gap-2 rounded-lg border border-white/30 px-5 py-3.5 text-sm font-bold hover:bg-solar">Explore Solar Solutions <ArrowRight size={17} /></Link></div></div></Reveal></div></section>;
 }
 
 export default function AboutPage() {
@@ -317,7 +491,7 @@ export default function AboutPage() {
         <Certificates /><Process />
         <Section>
           <Heading eyebrow="Why choose us" title="Why Choose Engineer Solar Vala?" /><CardGrid items={why} /></Section>
-        <Achievements />
+        {/* <Achievements /> */}
         <Testimonials /><FAQ />
         <Office /><FinalCTA />
       </main>

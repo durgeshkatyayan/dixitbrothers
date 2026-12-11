@@ -58,18 +58,19 @@ export function calculateSolarEstimate(capacity, costPerKw) {
 }
 
 export const brands = [
-  { name: 'PAHAL', slug: 'pahal', category: 'Solar solutions', description: 'A solar solutions brand included in our trusted partner range for dependable project options.' },
+  { name: 'PAHAL', slug: 'pahal',logo:'/images/pahal.jpg', category: 'Solar solutions', description: 'A solar solutions brand included in our trusted partner range for dependable project options.' },
+  // { name: 'HAVVEL', slug: 'havvel', logo: '/images/havel.jpg', category: 'Solar solutions', description: 'A solar solutions brand included in our trusted partner range for dependable project options.' },
   { name: 'POLYCAB', slug: 'polycab', logo: '/images/poly.jpg', category: 'Solar cables & systems', description: 'Electrical and solar system components for dependable connections across an installation.' },
-  { name: 'ELECTROWER', slug: 'electrower', category: 'Solar solutions', description: 'Solar products for customers looking for practical, thoughtfully matched system options.' },
-  { name: 'LOOM SOLAR', slug: 'loom-solar', category: 'Solar panels & systems', description: 'Solar panel and system options suited to a range of residential and business requirements.' },
+  // { name: 'ELECTROWER', slug: 'electrower', logo: '/images/electrower.jpg', category: 'Solar solutions', description: 'Solar products for customers looking for practical, thoughtfully matched system options.' },
+  { name: 'LOOM SOLAR', slug: 'loom-solar', logo: '/images/loom.avif', category: 'Solar panels & systems', description: 'Solar panel and system options suited to a range of residential and business requirements.' },
   { name: 'V-GUARD', slug: 'guard', logo: '/images/vg.jpg', category: 'Solar solutions', description: 'A product choice in our solar brand portfolio, selected according to project needs.' },
-  { name: 'ADANI', slug: 'adani', category: 'Solar modules', description: 'Solar module options for installations designed around your available space and energy needs.' },
+  { name: 'ADANI', slug: 'adani', logo: '/images/adani.png', category: 'Solar modules', description: 'Solar module options for installations designed around your available space and energy needs.' },
   { name: 'LUMINOUS', slug: 'luminous', logo: '/images/lumi.jpg', category: 'Inverters & batteries', description: 'Power backup and solar system options for homes and commercial applications.' },
-  { name: 'WAAREE', slug: 'waaree', category: 'Solar modules', description: 'Solar module solutions for rooftop projects, planned to suit site and system requirements.' },
+  { name: 'WAAREE', slug: 'waaree', logo: '/images/wari.webp', category: 'Solar modules', description: 'Solar module solutions for rooftop projects, planned to suit site and system requirements.' },
   { name: 'EXIDE', slug: 'exide', logo: '/images/exide.jpg', category: 'Batteries & storage', description: 'Energy storage choices to support solar systems where backup is part of the design.' },
-  { name: 'JAKSON', slug: 'jakson', category: 'Solar solutions', description: 'Solar energy products and solutions for a variety of installation requirements.' },
-  { name: 'MICROTEK', slug: 'microtek', category: 'Inverters & power backup', description: 'Inverter and power management options that can be assessed for your solar project.' },
-  { name: 'UTL SOLAR', slug: 'utl-solar', category: 'Solar systems', description: 'Solar product options for homes and businesses, selected with system compatibility in mind.' },
+  { name: 'JAKSON', slug: 'jakson', logo: '/images/jakson.png', category: 'Solar solutions', description: 'Solar energy products and solutions for a variety of installation requirements.' },
+  { name: 'MICROTEK', slug: 'microtek', logo: '/images/micro.svg', category: 'Inverters & power backup', description: 'Inverter and power management options that can be assessed for your solar project.' },
+  { name: 'UTL SOLAR', slug: 'utl-solar', logo: '/images/utl.png', category: 'Solar modules', description: 'Solar module options for residential and commercial installations, matched to your energy goals.' },
   { name: 'TATA', slug: 'tata', logo: '/images/tata-solar-47edcd3d9469-768.webp', category: 'Solar modules', description: 'Solar solutions from a recognized brand, matched to your rooftop and energy goals.' },
 ];
 
