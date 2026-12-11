@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
-import { ArrowRight, Award, Building2, Calendar, ClipboardCheck, Compass, Download, DraftingCompass, Eye, FileText, HardHat, House, Mail, MapPin, Minus, PackageCheck, Phone, Plus, Quote, Search, ShieldCheck, Star, Sun, Target, Upload, Users, Wrench, X, ChevronLeft, ChevronRight, Layers, ThumbsUp, Headset, Lightbulb } from 'lucide-react';
+import {
+  ArrowRight, Award, Building2, Calendar, ClipboardCheck, Sparkles, Compass, Download, DraftingCompass, Eye, FileText, HardHat, House, Mail, MapPin, Minus, PackageCheck, Phone, Plus, Quote, Search, ShieldCheck, Star, Sun, Target,
+  Upload, Users, Wrench, X, ChevronLeft, ChevronRight, Layers, ThumbsUp, Headset, Lightbulb
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { photos } from '../data.js';
 import BrandMark from '../components/BrandMark.jsx';
@@ -184,12 +187,60 @@ function MissionVision() {
 }
 
 
-const CardGrid = ({ items, cols = 'lg:grid-cols-3' }) =>
-  <Stagger className={`grid gap-4 sm:grid-cols-2 ${cols}`}>{items.map(([Icon, t, d]) =>
-    <Item as="article" key={t} className={card}><IconBox icon={Icon} />
-      <h3 className="mt-4 font-display text-base font-bold text-navy">{t}</h3>
-      <p className="mt-2 text-xs leading-6 text-navy/70">{d}</p></Item>)}
-  </Stagger>;
+/* ---------------------------------------------------------------
+   CardGrid.jsx  (redesigned)
+   Same API as before:  <CardGrid items={[[Icon, 'Title', 'Description'], ...]} cols="lg:grid-cols-3" />
+   Uses: Stagger, Item (your existing components).
+   Ab `card` class ya IconBox ki zaroorat nahi, sab andar hi hai.
+---------------------------------------------------------------- */
+
+const cardGridStyles = `
+@keyframes cgGradient { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+@keyframes cgShine    { 0%{transform:translateX(-130%) skewX(-20deg)} 100%{transform:translateX(380%) skewX(-20deg)} }
+
+.cg-border { position:relative; height:100%; border-radius:1.1rem; padding:1.5px; background:linear-gradient(135deg,rgba(11,31,58,.12),rgba(245,158,11,.35),rgba(11,31,58,.12)); background-size:300% 300%; box-shadow:0 12px 28px -18px rgba(11,31,58,.4); transition:transform .4s ease, box-shadow .4s ease; }
+.cg-border:hover, .cg-border:focus-within { transform:translateY(-6px); background-image:linear-gradient(120deg,#1d4f91,#f59e0b,#ff7a18,#1d4f91); animation:cgGradient 4s ease infinite; box-shadow:0 26px 48px -18px rgba(245,158,11,.55), 0 12px 24px -12px rgba(11,31,58,.45); }
+.cg-inner  { position:relative; height:100%; overflow:hidden; border-radius:calc(1.1rem - 1.5px); background:linear-gradient(160deg,#ffffff 0%,#fffaf0 100%); }
+.cg-inner::after { content:''; position:absolute; inset:0; width:30%; background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent); transform:translateX(-130%) skewX(-20deg); pointer-events:none; }
+.cg-border:hover .cg-inner::after { animation:cgShine 1.1s ease; }
+.cg-icon { background:linear-gradient(135deg,#0b1f3a,#1d4f91 55%,#f59e0b); background-size:200% 200%; transition:transform .4s ease, box-shadow .4s ease; box-shadow:0 14px 26px -10px rgba(11,31,58,.65); }
+.cg-border:hover .cg-icon { animation:cgGradient 3s ease infinite; transform:rotate(-6deg) scale(1.08); box-shadow:0 16px 30px -8px rgba(245,158,11,.8); }
+.cg-bar { height:3px; width:2.5rem; border-radius:9999px; background:linear-gradient(90deg,#f59e0b,#ff7a18); transition:width .5s ease; }
+.cg-border:hover .cg-bar { width:100%; }
+@media (prefers-reduced-motion: reduce){
+  .cg-border,.cg-border:hover,.cg-icon,.cg-border:hover .cg-icon{animation:none!important;transform:none!important}
+  .cg-border:hover .cg-inner::after{animation:none!important}
+}
+`;
+
+const CardGrid = ({ items, cols = 'lg:grid-cols-3' }) => (
+  <>
+    <style>{cardGridStyles}</style>
+    <Stagger className={`grid gap-2 sm:grid-cols-2 sm:gap-6 ${cols}`}>
+      {items.map(([Icon, t, d]) => (
+        <Item as="article" key={t} className="h-full">
+          <div className="cg-border group">
+            <div className="cg-inner flex h-full flex-col p-3 sm:p-6">
+              {/* decorative corner glow */}
+              <span aria-hidden className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full
+               bg-solar/15 blur-2xl transition duration-500 group-hover:bg-solar/30" />
+
+              <span className="cg-icon relative grid h-10 md:w-12 md:h-12 w-10 place-items-center rounded-2xl text-white">
+                <Icon size={26} strokeWidth={2} />
+              </span>
+
+              <h3 className="relative mt-3 font-display text-base font-bold leading-snug text-navy sm:text-lg">{t}</h3>
+              <p className="relative mt-1 flex-1 text-xs leading-2 text-ellipsis text-justify text-navy/70 sm:text-sm sm:leading-7">{d}</p>
+
+              {/* animated underline bar */}
+              <span aria-hidden className="cg-bar relative mt-5 block" />
+            </div>
+          </div>
+        </Item>
+      ))}
+    </Stagger>
+  </>
+);
 
 function BrandLogo({ brand }) {
   const [failed, setFailed] = useState(false);
@@ -215,42 +266,358 @@ function Brands() {
   </Section>;
 }
 
-function Certificates() {
-  const [cat, setCat] = useState('All'); const [open, setOpen] = useState(null);
-  const list = cat === 'All' ? certificates : certificates.filter((c) => c.category === cat);
-  const close = () => setOpen(null);
-  useEffect(() => { if (!open) return; const k = (e) => e.key === 'Escape' && close(); window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [open]);
-  return <Section>
-    <Heading eyebrow="Certifications & documents" title="Registrations and credentials." text="Verified documents for your confidence." />
-    {certificates.length > 0 &&
-      <div className="mb-6 flex flex-wrap gap-2" role="tablist">{['All', ...certCategories].map((c) => <button key={c} role="tab" aria-selected={cat === c} onClick={() => setCat(c)} className={`rounded-full border px-4 py-2 text-xs font-bold transition ${cat === c ? 'border-navy bg-navy text-white' : 'border-navy/15 text-navy hover:border-solar'}`}>{c}</button>)}</div>}
-    <Stagger key={cat} gap={0.08} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {certificates.length === 0 ? certCategories.map((c) =>
-        <Item as="article" key={c} className="rounded-xl border border-dashed border-navy/25 bg-white p-5 text-center">
-          <IconBox icon={Award} className="mx-auto h-12 w-12 rounded-xl bg-solar/10 text-solar" /><h3 className="mt-4 font-display text-base font-bold text-navy">{c}</h3>
-          <p className="mt-2 text-xs leading-6 text-navy/60">Document coming soon. Ask our team for current details.</p>
-          {business.adminCertificatesPath && <Link to={business.adminCertificatesPath} className="mt-4 inline-flex items-center gap-2 text-xs font-extrabold text-solar"><Upload size={15} />Upload Certificate</Link>}</Item>)
-        : list.map((c) =>
-          <Item as="article" key={c.title}><button onClick={() => setOpen(c)} className={`${card} group w-full overflow-hidden p-0 text-left`} aria-label={`Preview ${c.title}`}>
-            <div className="aspect-[4/3] overflow-hidden bg-navy/[.035]">{c.image ? <img src={c.image} alt={c.title} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" /> : <FileText className="m-auto mt-16 text-navy/30" size={40} />}</div>
-            <div className="p-4"><h3 className="font-display text-sm font-bold text-navy">{c.title}</h3>{c.issuer && <p className="mt-1 text-xs text-navy/65">{c.issuer}</p>}{c.date && <p className="mt-1 flex items-center gap-1 text-[11px] text-navy/55"><Calendar size={12} />{c.date}</p>}</div></button></Item>)}
-    </Stagger>
-    <AnimatePresence>{open &&
-      <motion.div className="fixed inset-0 z-50 grid place-items-center bg-navy/80 p-4" role="dialog" aria-modal="true" aria-label={open.title} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={close}>
-        <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 20, opacity: 0 }} transition={{ duration: 0.3, ease: 'easeOut' }} className="relative max-h-[90vh] w-full max-w-3xl overflow-auto rounded-2xl bg-white p-4" onClick={(e) => e.stopPropagation()}>
-          <button autoFocus onClick={close} aria-label="Close preview" className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-navy text-white"><X size={18} /></button>
-          {open.image && <img src={open.image} alt={open.title} className="mx-auto max-h-[70vh] rounded-lg object-contain" />}
-          <h3 className="mt-3 font-display text-lg font-bold text-navy">{open.title}</h3>
-          <p className="text-xs text-navy/65">{[open.issuer, open.date].filter(Boolean).join(' · ')}</p>
-          {open.file && <a href={open.file} download className={`${btnDark} mt-3`}><Download size={16} />Download</a>}
-        </motion.div></motion.div>}</AnimatePresence></Section>;
+
+const certStyles = `
+@keyframes certGradient { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+@keyframes certFloat    { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+@keyframes certShine    { 0%{transform:translateX(-120%) skewX(-20deg)} 100%{transform:translateX(320%) skewX(-20deg)} }
+@keyframes certPulse    { 0%,100%{box-shadow:0 0 0 0 rgba(255,170,0,.45)} 70%{box-shadow:0 0 0 14px rgba(255,170,0,0)} }
+
+.cert-grad-bg   { background:linear-gradient(120deg,#0b1f3a,#143a6b,#f59e0b,#ff7a18,#143a6b,#0b1f3a); background-size:300% 300%; animation:certGradient 14s ease infinite; }
+.cert-grad-text { background:linear-gradient(90deg,#0b1f3a,#f59e0b,#ff7a18,#0b1f3a); background-size:250% auto; -webkit-background-clip:text; background-clip:text; color:transparent; animation:certGradient 8s linear infinite; }
+.cert-grad-border { position:relative; border-radius:1rem; padding:2px; background:linear-gradient(120deg,rgba(11,31,58,.12),rgba(245,158,11,.9),rgba(255,122,24,.9),rgba(11,31,58,.12)); background-size:300% 300%; background-position:0% 50%; transition:box-shadow .4s, transform .4s; box-shadow:0 10px 30px -12px rgba(11,31,58,.25); }
+.cert-grad-border:hover, .cert-grad-border:focus-within { animation:certGradient 4s ease infinite; transform:translateY(-6px); box-shadow:0 24px 50px -16px rgba(245,158,11,.55), 0 10px 24px -10px rgba(11,31,58,.45); }
+.cert-shine::after { content:''; position:absolute; inset:0; width:35%; background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent); transform:translateX(-120%) skewX(-20deg); pointer-events:none; }
+.cert-grad-border:hover .cert-shine::after { animation:certShine 1.1s ease; }
+.cert-logo-float { animation:certFloat 5s ease-in-out infinite; }
+.cert-logo-pulse { animation:certPulse 2.6s infinite; }
+.cert-tab-active { background:linear-gradient(120deg,#0b1f3a,#143a6b,#f59e0b); background-size:200% 200%; animation:certGradient 6s ease infinite; box-shadow:0 8px 20px -8px rgba(245,158,11,.7); }
+@media (prefers-reduced-motion: reduce){
+  .cert-grad-bg,.cert-grad-text,.cert-grad-border,.cert-logo-float,.cert-logo-pulse,.cert-tab-active{animation:none!important}
+  .cert-grad-border:hover{transform:none}
+}
+`;
+
+
+function LogoMark({ size = 'md', className = '' }) {
+  const dims = { sm: 'h-9 w-9 p-1.5', md: 'h-12 w-12 p-2', lg: 'h-20 w-20 sm:h-24 sm:w-24 p-3' }[size];
+  return (
+    <span
+      className={`grid place-items-center rounded-2xl bg-white ring-1 ring-navy/10 shadow-[0_12px_30px_-8px_rgba(11,31,58,.45)] ${dims} ${className}`}
+    >
+      {business?.logo
+        ? <img src={business.logo} alt={`${business.name || 'Company'} logo`} className="h-full w-full object-contain" />
+        : <ShieldCheck className="h-full w-full text-solar" />}
+    </span>
+  );
 }
 
+function Certificates() {
+  const [cat, setCat] = useState('All');
+  const [open, setOpen] = useState(null);
+  const list = cat === 'All' ? certificates : certificates.filter((c) => c.category === cat);
+  const close = () => setOpen(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const k = (e) => e.key === 'Escape' && close();
+    window.addEventListener('keydown', k);
+    document.body.style.overflow = 'hidden';
+    return () => { window.removeEventListener('keydown', k); document.body.style.overflow = ''; };
+  }, [open]);
+
+  return (
+    <Section>
+      <style>{certStyles}</style>
+
+      {/* ================= HEADER BANNER ================= */}
+      <div className="cert-grad-bg relative mb-4 overflow-hidden rounded-3xl p-6 shadow-[0_30px_60px_-25px_rgba(11,31,58,.6)] sm:p-10">
+        {/* soft decorative glows */}
+        <span className="pointer-events-none absolute -left-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-2xl" />
+        <span className="pointer-events-none absolute -bottom-12 right-1/3 h-44 w-44 rounded-full bg-solar/30 blur-3xl" />
+
+        <div className="relative flex flex-col-reverse items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="max-w-xl text-white">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold backdrop-blur">
+              <Sparkles size={13} /> Certifications & documents
+            </span>
+            <h2 className="mt-3 font-display md:text-3xl text-2xl font-extrabold leading-tight sm:text-4xl">Registrations and credentials.</h2>
+            <p className="mt-2 text-sm leading-2 text-white/80">Verified documents for your confidence.</p>
+          </div>
+
+          {/* LOGO PLACEMENT #1: top-right of header, floating + glowing */}
+          <div className="relative self-end sm:self-auto hidden md:block">
+            <span className="absolute inset-0 -z-0 rounded-3xl bg-solar/50 blur-2xl" />
+            <LogoMark size="lg" className="cert-logo-float cert-logo-pulse relative" />
+          </div>
+        </div>
+      </div>
+
+      {/* ================= CATEGORY TABS ================= */}
+      {certificates.length > 0 && (
+        <div className="-mx-1 mb-4 flex gap-2 overflow-x-auto px-1 pb-2 sm:flex-wrap sm:overflow-visible" role="tablist">
+          {['All', ...certCategories].map((c) => (
+            <button
+              key={c}
+              role="tab"
+              aria-selected={cat === c}
+              onClick={() => setCat(c)}
+              className={`shrink-0 rounded-full px-5 py-2.5 text-xs font-bold transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solar ${cat === c
+                ? 'cert-tab-active text-white'
+                : 'bg-white text-navy shadow-sm ring-1 ring-navy/10 hover:-translate-y-0.5 hover:shadow-lg hover:ring-solar'
+                }`}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* ================= GRID ================= */}
+      <Stagger key={cat} gap={0.08} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {certificates.length === 0
+          ? certCategories.map((c) => (
+            <Item as="article" key={c} className="rounded-2xl border-2 border-dashed border-solar/40 bg-gradient-to-br from-white to-solar/[.07] p-6 text-center shadow-[0_14px_34px_-18px_rgba(11,31,58,.35)]">
+              <IconBox icon={Award} className="cert-logo-float mx-auto h-14 w-14 rounded-2xl bg-solar/15 text-solar shadow-lg" />
+              <h3 className="mt-2 font-display text-base font-bold text-navy">{c}</h3>
+              <p className="mt-1 text-xs leading-2 text-navy/60">Document coming soon. Ask our team for current details.</p>
+              {business.adminCertificatesPath && (
+                <Link to={business.adminCertificatesPath} className="mt-4 inline-flex items-center gap-2 rounded-full bg-navy px-4 py-2 text-xs font-extrabold text-white shadow-md transition hover:bg-solar hover:shadow-xl">
+                  <Upload size={15} /> Upload Certificate
+                </Link>
+              )}
+            </Item>
+          ))
+          : list.map((c) => (
+            <Item as="article" key={c.title}>
+              <div className="cert-grad-border group">
+                <button
+                  onClick={() => setOpen(c)}
+                  aria-label={`Preview ${c.title}`}
+                  className="block w-full overflow-hidden rounded-[0.9rem] bg-white p-0 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solar"
+                >
+                  <div className="cert-shine relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-navy/[.06] to-solar/10">
+                    {c.image
+                      ? <img src={c.image} alt={c.title} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+                      : <FileText className="m-auto mt-16 text-navy/30" size={44} />}
+
+                    {/* gradient overlay for depth */}
+                    <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/50 via-transparent to-transparent opacity-0 transition duration-500 group-hover:opacity-100" />
+
+                    {/* LOGO PLACEMENT #2: small badge, top-left of each card */}
+                    <LogoMark size="sm" className="absolute left-3 top-3" />
+
+                    {c.category && (
+                      <span className="absolute right-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold text-navy shadow-md backdrop-blur">
+                        {c.category}
+                      </span>
+                    )}
+
+                    <span className="absolute bottom-3 right-3 grid h-9 w-9 translate-y-3 place-items-center rounded-full bg-solar text-white opacity-0 shadow-lg transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                      <Eye size={16} />
+                    </span>
+                  </div>
+
+                  <div className="p-4 sm:p-5">
+                    <h3 className="font-display text-sm font-bold text-navy sm:text-base">{c.title}</h3>
+                    {c.issuer && <p className="mt-1 text-xs text-navy/65">{c.issuer}</p>}
+                    {c.date && (
+                      <p className="mt-2 inline-flex items-center gap-1 rounded-full bg-navy/[.05] px-2.5 py-1 text-[11px] text-navy/65">
+                        <Calendar size={12} /> {c.date}
+                      </p>
+                    )}
+                  </div>
+                </button>
+              </div>
+            </Item>
+          ))}
+      </Stagger>
+
+      {/* ================= PREVIEW MODAL ================= */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            className="fixed inset-0 z-50 grid place-items-center bg-navy/80 p-3 backdrop-blur-sm sm:p-6"
+            role="dialog"
+            aria-modal="true"
+            aria-label={open.title}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={close}
+          >
+            <motion.div
+              initial={{ y: 30, opacity: 0, scale: 0.96 }}
+              animate={{ y: 0, opacity: 1, scale: 1 }}
+              exit={{ y: 30, opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.3, ease: 'easeOut' }}
+              className="cert-grad-border relative max-h-[92vh] w-full max-w-3xl !rounded-3xl !p-[3px] shadow-[0_40px_90px_-20px_rgba(0,0,0,.7)]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="max-h-[calc(92vh-6px)] overflow-auto rounded-[1.35rem] bg-white p-4 sm:p-6">
+                <button
+                  autoFocus
+                  onClick={close}
+                  aria-label="Close preview"
+                  className="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full bg-navy text-white shadow-xl transition hover:rotate-90 hover:bg-solar"
+                >
+                  <X size={18} />
+                </button>
+
+                {open.image && (
+                  <img src={open.image} alt={open.title} className="mx-auto max-h-[60vh] w-full rounded-xl object-contain shadow-[0_20px_40px_-20px_rgba(11,31,58,.5)]" />
+                )}
+
+                <div className="mt-5 flex items-center gap-4">
+                  {/* LOGO PLACEMENT #3: "verified by" stamp beside the title */}
+                  <LogoMark size="md" className="shrink-0" />
+                  <div className="min-w-0">
+                    <h3 className="cert-grad-text font-display text-lg font-extrabold sm:text-2xl">{open.title}</h3>
+                    <p className="text-xs text-navy/65">{[open.issuer, open.date].filter(Boolean).join(' · ')}</p>
+                  </div>
+                </div>
+
+                {open.file && (
+                  <a href={open.file} download className={`${btnDark} mt-5 w-full justify-center shadow-lg sm:w-auto`}>
+                    <Download size={16} /> Download
+                  </a>
+                )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </Section>
+  );
+}
+
+
+
+const processStyles = `
+@keyframes procGradient { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+@keyframes procRing     { 0%{transform:scale(1);opacity:.55} 100%{transform:scale(1.7);opacity:0} }
+@keyframes procFlow     { 0%{background-position:0 0} 100%{background-position:40px 0} }
+
+.proc-grad      { background:linear-gradient(135deg,#0b1f3a 0%,#1d4f91 45%,#f59e0b 100%); background-size:200% 200%; animation:procGradient 8s ease infinite; }
+.proc-grad-soft { background:linear-gradient(135deg,#ffffff,#fff7e6); }
+.proc-line-fill { background:linear-gradient(90deg,#1d4f91,#f59e0b,#ff7a18); background-size:200% 100%; animation:procGradient 6s linear infinite; }
+.proc-line-fill-v { background:linear-gradient(180deg,#1d4f91,#f59e0b,#ff7a18); background-size:100% 200%; animation:procGradient 6s linear infinite; }
+.proc-ring::before { content:''; position:absolute; inset:0; border-radius:9999px; border:2px solid #f59e0b; animation:procRing 2s ease-out infinite; }
+.proc-dash { background-image:repeating-linear-gradient(90deg,rgba(11,31,58,.18) 0 10px,transparent 10px 20px); }
+.proc-dash-v { background-image:repeating-linear-gradient(180deg,rgba(11,31,58,.18) 0 10px,transparent 10px 20px); }
+@media (prefers-reduced-motion: reduce){
+  .proc-grad,.proc-line-fill,.proc-line-fill-v{animation:none!important}
+  .proc-ring::before{animation:none!important;display:none}
+}
+`;
+
 function Process() {
-  return <Section alt><Heading eyebrow="Our work process" title="From first conversation to ongoing care." />
-    <div className="relative"><motion.div aria-hidden initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 1.2, ease: 'easeOut' }} className="absolute left-[8%] right-[8%] top-7 hidden h-0.5 origin-left bg-solar/40 lg:block" />
-      <Stagger gap={0.12}><ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-6">{steps.map(([Icon, t], i) => <Item as="li" key={t} className="relative text-center">
-        <IconBox icon={Icon} className="relative z-10 mx-auto h-14 w-14 rounded-full border-2 border-solar bg-white text-solar" /><span className="mt-3 block font-display text-xs font-extrabold text-solar">0{i + 1}</span><h3 className="mt-1 font-display text-sm font-bold text-navy">{t}</h3></Item>)}</ol></Stagger></div></Section>;
+  const [active, setActive] = useState(0);
+  const last = steps.length - 1;
+  const progress = last > 0 ? (active / last) * 100 : 100; // % of line filled
+
+  return (
+    <Section alt>
+      <style>{processStyles}</style>
+
+      {/* soft background glows */}
+      <div className="relative">
+        <span aria-hidden className="pointer-events-none absolute -left-24 top-10 h-64 w-64 rounded-full bg-solar/15 blur-3xl" />
+        <span aria-hidden className="pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-navy/10 blur-3xl" />
+
+        <Heading eyebrow="Our work process" title="From first conversation to ongoing care." />
+
+        <div className="relative mt-12">
+          {/* ---------- DESKTOP horizontal line (base + animated fill) ---------- */}
+          <div aria-hidden className="absolute left-[8.333%] right-[8.333%] top-8 hidden h-1 rounded-full lg:block">
+            <div className="proc-dash absolute inset-0 rounded-full" />
+            <motion.div
+              className="proc-line-fill absolute inset-y-0 left-0 rounded-full shadow-[0_0_14px_rgba(245,158,11,.7)]"
+              initial={{ width: '0%' }}
+              whileInView={{ width: `${progress}%` }}
+              animate={{ width: `${progress}%` }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.8, ease: 'easeOut' }}
+            />
+          </div>
+
+          {/* ---------- MOBILE vertical line (base + animated fill) ---------- */}
+          <div aria-hidden className="absolute bottom-8 left-8 top-8 w-1 -translate-x-1/2 rounded-full lg:hidden">
+            <div className="proc-dash-v absolute inset-0 rounded-full" />
+            <motion.div
+              className="proc-line-fill-v absolute inset-x-0 top-0 rounded-full shadow-[0_0_14px_rgba(245,158,11,.7)]"
+              animate={{ height: `${progress}%` }}
+              initial={{ height: '0%' }}
+              transition={{ duration: 0.8, ease: 'easeOut' }}
+            />
+          </div>
+
+          <Stagger gap={0.12}>
+            <ol className="grid gap-5 sm:gap-6 lg:grid-cols-6 lg:gap-4">
+              {steps.map(([Icon, t, desc], i) => {
+                const done = i < active;
+                const current = i === active;
+                return (
+                  <Item as="li" key={t} className="relative">
+                    <button
+                      type="button"
+                      onClick={() => setActive(i)}
+                      onMouseEnter={() => setActive(i)}
+                      onFocus={() => setActive(i)}
+                      aria-current={current ? 'step' : undefined}
+                      aria-label={`Step ${i + 1}: ${t}`}
+                      className="group flex w-full items-start gap-4 rounded-2xl p-0 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-solar lg:flex-col lg:items-center lg:text-center"
+                    >
+                      {/* ---------- ICON CIRCLE ---------- */}
+                      <span className="relative z-10 shrink-0">
+                        <span
+                          className={`relative grid h-16 w-16 place-items-center rounded-full transition duration-500 ${current
+                              ? 'proc-grad proc-ring scale-110 text-white shadow-[0_18px_36px_-10px_rgba(245,158,11,.85)]'
+                              : done
+                                ? 'bg-gradient-to-br from-navy to-[#1d4f91] text-white shadow-[0_12px_26px_-10px_rgba(11,31,58,.7)]'
+                                : 'bg-white text-solar shadow-[0_10px_24px_-12px_rgba(11,31,58,.45)] ring-2 ring-solar/40 group-hover:ring-solar'
+                            }`}
+                        >
+                          <Icon size={26} strokeWidth={2} />
+                        </span>
+
+                        {/* number badge */}
+                        <span
+                          className={`absolute -right-1 -top-1 grid h-6 w-6 place-items-center rounded-full text-[11px] font-extrabold shadow-md ring-2 ring-white transition duration-300 ${current || done ? 'bg-solar text-white' : 'bg-navy text-white'
+                            }`}
+                        >
+                          {i + 1}
+                        </span>
+                      </span>
+
+                      {/* ---------- TEXT CARD ---------- */}
+                      <span
+                        className={`block flex-1 rounded-2xl border p-4 transition duration-500 lg:mt-5 lg:w-full lg:flex-none ${current
+                            ? 'proc-grad-soft -translate-y-1 border-solar/60 shadow-[0_22px_40px_-20px_rgba(245,158,11,.75),0_10px_20px_-12px_rgba(11,31,58,.35)]'
+                            : 'border-navy/10 bg-white/80 shadow-[0_8px_20px_-14px_rgba(11,31,58,.35)] group-hover:border-solar/40'
+                          }`}
+                      >
+                        <span className={`block font-display text-xs font-extrabold transition-colors ${current ? 'text-solar' : 'text-navy/45'}`}>
+                          Step 0{i + 1}
+                        </span>
+                        <h3 className="mt-1 font-display text-sm font-bold leading-snug text-navy sm:text-base lg:text-sm">{t}</h3>
+                        {desc && <p className="mt-2 text-xs leading-5 text-navy/65">{desc}</p>}
+                      </span>
+                    </button>
+                  </Item>
+                );
+              })}
+            </ol>
+          </Stagger>
+
+          {/* ---------- progress summary bar ---------- */}
+          <div className="mx-auto mt-10 max-w-md">
+            <div className="flex items-center justify-between text-[11px] font-bold text-navy/60">
+              <span>Step {active + 1} of {steps.length}</span>
+              <span className="text-solar">{steps[active][1]}</span>
+            </div>
+            <div className="mt-2 h-2 overflow-hidden rounded-full bg-navy/10 shadow-inner">
+              <motion.div
+                className="proc-line-fill h-full rounded-full"
+                animate={{ width: `${((active + 1) / steps.length) * 100}%` }}
+                transition={{ duration: 0.6, ease: 'easeOut' }}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </Section>
+  );
 }
 
 function Achievements() {
@@ -488,12 +855,17 @@ export default function AboutPage() {
           <CardGrid items={services} />
         </Section>
         <Brands />
-        <Certificates /><Process />
+        <Certificates />
+        <Process />
         <Section>
-          <Heading eyebrow="Why choose us" title="Why Choose Engineer Solar Vala?" /><CardGrid items={why} /></Section>
+          {/* <Heading eyebrow="Why choose us" title="Why Choose Engineer Solar Vala?" /> */}
+          <CardGrid items={why} />
+        </Section>
         {/* <Achievements /> */}
-        <Testimonials /><FAQ />
-        <Office /><FinalCTA />
+        {/* <Testimonials /> */}
+        <FAQ />
+        <Office />
+        <FinalCTA />
       </main>
     </MotionConfig>
   </PageShell>;

@@ -12,7 +12,8 @@ export const Reveal = ({ as = 'div', delay = 0, ...p }) => {
   return <Tag variants={fadeUp} initial="hidden" whileInView="show" viewport={viewport} transition={delay ? { delay, duration: 0.5, ease: 'easeOut' } : undefined} {...p} />;
 };
 // Staggered container + its children
-export const Stagger = ({ gap = 0.1, ...p }) => <motion.div variants={stagger(gap)} initial="hidden" whileInView="show" viewport={viewport} {...p} />;
+export const Stagger = ({ gap = 0.1, ...p }) => 
+<motion.div variants={stagger(gap)} initial="hidden" whileInView="show" viewport={viewport} {...p} />;
 export const Item = ({ as = 'div', ...p }) => { const Tag = motion[as]; return <Tag variants={fadeUp} {...p} />; };
 
 // Icon with subtle hover scale + rotation
