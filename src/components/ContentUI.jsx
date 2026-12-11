@@ -80,16 +80,131 @@ export function FAQSection({ items }) {
 }
 
 export function PageHero({ eyebrow, title, text }) {
-  return <section className="relative overflow-hidden bg-navy py-14 text-white sm:py-16 lg:py-20">
-    <div className="relative z-10 mx-auto flex w-[min(1160px,calc(100%-36px))] items-center justify-between gap-5">
-      <Reveal>
-        <RevealItem delay={0}><span className="text-xs font-extrabold uppercase tracking-[.16em] text-yellow-400">{eyebrow}</span></RevealItem>
-        <RevealItem delay={0.08}><h1 className="mt-3 max-w-4xl font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">{title}</h1></RevealItem>
-        <RevealItem delay={0.16}><p className="mt-4 max-w-2xl text-sm leading-7 text-white/75 sm:text-base">{text}</p></RevealItem>
-      </Reveal>
-      <RevealItem delay={0.24} className="hidden shrink-0 md:block"><span className="flex h-36 w-36 items-center justify-center rounded-full border border-solar/40 text-yellow-400"><Sun size={75} strokeWidth={0.8} /></span></RevealItem>
-    </div>
-  </section>;
+  return (
+    <section className="relative overflow-hidden bg-navy pt-14 pb-24 text-white sm:pt-16 sm:pb-28 lg:pt-20 lg:pb-32">
+      {/* Subtle top-right radial solar glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-28 right-0 h-80 w-80 rounded-full bg-yellow-400/10 blur-3xl"
+      />
+
+      {/* Main Hero Content */}
+      <div className="relative z-10 mx-auto flex w-[min(1160px,calc(100%-36px))] items-center justify-between gap-5">
+        <Reveal>
+          <RevealItem delay={0}>
+            <span className="text-xs font-extrabold uppercase tracking-[.16em] text-yellow-400">
+              {eyebrow}
+            </span>
+          </RevealItem>
+          <RevealItem delay={0.08}>
+            <h1 className="mt-3 max-w-4xl font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+              {title}
+            </h1>
+          </RevealItem>
+          <RevealItem delay={0.16}>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-white/75 sm:text-base">
+              {text}
+            </p>
+          </RevealItem>
+        </Reveal>
+
+        <RevealItem delay={0.24} className="hidden shrink-0 md:block">
+          <span className="flex h-36 w-36 items-center justify-center rounded-full border border-solar/40 bg-white/[0.03] text-yellow-400 shadow-[0_0_40px_rgba(250,204,21,0.12)]">
+            <Sun size={75} strokeWidth={0.8} />
+          </span>
+        </RevealItem>
+      </div>
+
+      {/* Flowing Solar Panel & Energy Wave at Bottom */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 overflow-hidden"
+      >
+        <svg
+          viewBox="0 0 1440 220"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="h-28 w-full min-w-[900px] sm:h-36 lg:h-44"
+          preserveAspectRatio="none"
+        >
+          <defs>
+            {/* Flowing wave fill matching deep navy */}
+            <linearGradient id="solarFlowWave" x1="0" y1="0" x2="1440" y2="220" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#09152b" stopOpacity="0.45" />
+              <stop offset="55%" stopColor="#0f2347" stopOpacity="0.75" />
+              <stop offset="100%" stopColor="#060e1f" stopOpacity="0.95" />
+            </linearGradient>
+
+            {/* Solar cell surface gradient */}
+            <linearGradient id="panelSurface" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#1e3a8a" stopOpacity="0.85" />
+              <stop offset="100%" stopColor="#0f172a" stopOpacity="0.95" />
+            </linearGradient>
+
+            {/* Solar yellow/amber beam gradient */}
+            <linearGradient id="solarBeam" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#facc15" stopOpacity="0" />
+              <stop offset="50%" stopColor="#facc15" stopOpacity="0.85" />
+              <stop offset="100%" stopColor="#f59e0b" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+
+          {/* Back flowing wave contour */}
+          <path
+            d="M0 95C260 35 520 155 820 105C1080 62 1270 15 1440 55V220H0V95Z"
+            fill="url(#solarFlowWave)"
+          />
+
+          {/* Flowing energy stream line */}
+          <path
+            d="M0 112C290 56 540 168 840 116C1100 71 1280 34 1440 72"
+            stroke="url(#solarBeam)"
+            strokeWidth="2.5"
+          />
+
+          {/* Tilted Solar Panel Array flowing along the right-bottom curve */}
+          <g transform="translate(880, 58) skewX(-24) rotate(-6)">
+            {/* Outer aluminum/solar frame */}
+            <rect
+              x="0"
+              y="0"
+              width="430"
+              height="92"
+              rx="8"
+              fill="url(#panelSurface)"
+              stroke="#facc15"
+              strokeOpacity="0.55"
+              strokeWidth="1.5"
+            />
+
+            {/* Photovoltaic cell grid (6 columns x 3 rows) */}
+            <g stroke="#93c5fd" strokeOpacity="0.28" strokeWidth="1">
+              <line x1="71.6" y1="0" x2="71.6" y2="92" />
+              <line x1="143.3" y1="0" x2="143.3" y2="92" />
+              <line x1="215" y1="0" x2="215" y2="92" />
+              <line x1="286.6" y1="0" x2="286.6" y2="92" />
+              <line x1="358.3" y1="0" x2="358.3" y2="92" />
+
+              <line x1="0" y1="30.6" x2="430" y2="30.6" />
+              <line x1="0" y1="61.3" x2="430" y2="61.3" />
+            </g>
+
+            {/* Subtle yellow busbar highlights on select cells */}
+            <line x1="18" y1="15" x2="54" y2="15" stroke="#facc15" strokeOpacity="0.45" strokeWidth="1.5" strokeLinecap="round" />
+            <line x1="160" y1="46" x2="198" y2="46" stroke="#facc15" strokeOpacity="0.45" strokeWidth="1.5" strokeLinecap="round" />
+            <line x1="304" y1="76" x2="342" y2="76" stroke="#facc15" strokeOpacity="0.45" strokeWidth="1.5" strokeLinecap="round" />
+          </g>
+
+          {/* Front bottom wave to anchor cleanly into the next section */}
+          <path
+            d="M0 148C320 192 640 118 980 162C1190 189 1330 174 1440 142V220H0V148Z"
+            fill="#060e1f"
+            fillOpacity="0.88"
+          />
+        </svg>
+      </div>
+    </section>
+  );
 }
 
 export function ServiceCard({ service, index }) {
@@ -117,9 +232,11 @@ export function BrandCard({ brand, index = 0 }) {
           <ArrowUpRight size={18} /></span>
       </Link>
       <div className="p-5 shadow-md border-b-2 shadow-zinc-500">
-        <div className="flex items-center justify-between gap-2"><h3 className="font-display text-base font-extrabold tracking-wide text-navy">{brand.name}</h3><span className="grid h-6 w-6 place-items-center rounded-full bg-solar/10 text-solar"><Check size={14} /></span></div>
+        <div className="flex items-center justify-between gap-2"><h3 className="font-display text-base font-extrabold tracking-wide text-navy">{brand.name}</h3>
+        <span className="grid h-6 w-6 place-items-center rounded-full bg-solar/10 text-solar"><Check size={14} /></span></div>
         <p className=" text-[14px] text-justify mt-1 text-navy/70">{brand.description}</p>
-        <Link to={`/solar-brands/${brand.slug}`} className="inline-flex items-center gap-2 text-xs bg-amber-200 px-3 py-1.5 rounded-lg mt-3 font-extrabold text-navy transition hover:gap-3 hover:text-solar">View Details <ArrowRight size={16} className="text-solar" /></Link>
+        <Link to={`/solar-brands/${brand.slug}`} className="inline-flex items-center gap-2 text-xs bg-amber-200 px-3 py-1.5 rounded-lg mt-3 font-extrabold text-navy transition hover:gap-3 hover:text-solar">View Details 
+        <ArrowRight size={16} className="text-solar" /></Link>
       </div>
     </article>
   </RevealItem>;
